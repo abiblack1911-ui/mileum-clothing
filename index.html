@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mil e Um Clothing | 1001. — Catálogo · Golden Collection</title>
+<meta name="description" content="Golden Collection da Mil e Um Clothing. O dourado chegou para marcar presença.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f3e6d1;      /* paredes dos casarões */
+  --cream-2:#eadbc2;
+  --ink:#16191b;
+  --ink-2:#232729;
+  --muted:#7b6b5d;
+  --gold:#c9a24a;
+  --gold-hi:#f3d488;
+  --gold-lo:#8a6a22;
+  --blue:#1c5fa8;       /* azul colonial */
+  --blue-2:#123f73;
+  --red:#b81d24;        /* camiseta vermelha */
+  --moss:#34433a;       /* camiseta verde-musgo */
+  --line:#16191b1f;
+  --goldgrad:linear-gradient(100deg,#8a6a22 0%,#f3d488 28%,#c9a24a 48%,#fff1c2 62%,#b88a2e 82%,#8a6a22 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.anton{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.88}
+.script{font-family:"Playfair Display",serif;font-style:italic;font-weight:800;text-transform:none}
+.gold-text{background:var(--goldgrad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.eyebrow{font-size:11px;letter-spacing:.28em;font-weight:800;text-transform:uppercase}
+
+/* Grão de filme por cima de tudo */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Splash */
+#splash{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;z-index:300;transition:opacity .6s,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash .in{text-align:center}
+#splash .lg{font-family:Anton;font-size:84px;letter-spacing:.02em}
+#splash small{display:block;color:#ffffff80;letter-spacing:.6em;font-size:11px;margin-top:6px;font-weight:700}
+
+/* Barras */
+.demo-bar{background:#000;color:#fff;font-size:11px;text-align:center;padding:5px}
+.marq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;border-bottom:1px solid #ffffff14}
+.marq .t{display:inline-block;padding:9px 0;animation:marquee 30s linear infinite;font-size:12px;font-weight:700;letter-spacing:.16em}
+.marq span{margin:0 22px}.marq i{font-style:normal;color:var(--gold)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s;background:#f3e6d1e8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{font-family:Anton;font-size:30px;color:var(--blue-2);line-height:1}
+.logo .txt{font-size:9.5px;letter-spacing:.34em;font-weight:800;line-height:1.35}
+nav.links{display:flex;gap:26px;font-size:12px;font-weight:700;letter-spacing:.12em}
+nav.links a{opacity:.65;transition:opacity .2s}nav.links a:hover{opacity:1}
+.cart-btn{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;padding:10px 15px;border-radius:999px;background:var(--ink);color:var(--cream)}
+.cart-btn .n{background:var(--gold);color:var(--ink);border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+@media(max-width:820px){nav.links{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:calc(100vh - 100px);min-height:calc(100svh - 100px);display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--cream);overflow:hidden}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(1.06);animation:slowzoom 14s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--ink) 100%)}
+.hero .copy{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative;z-index:2}
+.hero .pre{font-size:22px;color:var(--cream)}
+.hero h1{font-size:clamp(84px,13vw,190px);margin-left:-4px}
+.hero h1 .col{display:block;font-size:.36em;letter-spacing:.28em;color:var(--cream);margin-top:10px;-webkit-text-fill-color:var(--cream)}
+.hero p.lead{font-size:17px;line-height:1.6;color:#f3e6d1c9;max-width:440px}
+.hero p.lead b{color:var(--gold-hi)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.08em;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--goldgrad);background-size:200% 100%;color:var(--ink);animation:shine 6s linear infinite;box-shadow:0 10px 30px #c9a24a40}
+.btn-line{border:1.5px solid #f3e6d155;color:var(--cream)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.drop{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;border:1px solid #c9a24a66;border-radius:14px;padding:10px 14px;background:#c9a24a12}
+.drop .lb{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--gold-hi)}
+.drop .cd{display:flex;gap:10px;font-family:Anton;font-size:22px;line-height:1}
+.drop .cd small{display:block;font-family:Inter;font-size:9px;color:#f3e6d180;font-weight:700;letter-spacing:.12em;margin-top:3px;text-align:center}
+.hero .vert{position:absolute;right:18px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:10px;letter-spacing:.5em;color:#f3e6d150;font-weight:800;white-space:nowrap}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero .ph{height:62vh}
+  .hero .ph::after{background:linear-gradient(180deg,transparent 50%,var(--ink) 100%)}
+  .hero .copy{padding:0 22px 44px;margin-top:-120px}
+  .hero .vert{display:none}
+}
+
+/* Faixa de valores */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.perks a,.perks div{padding:18px 20px;display:flex;gap:12px;align-items:center;border-right:1px solid var(--line)}
+.perks b{display:block;font-size:13px}.perks small{font-size:12px;color:var(--muted)}
+.perks svg{flex:none}
+@media(max-width:820px){.perks{grid-template-columns:1fr 1fr}.perks>*:nth-child(2n){border-right:0}.perks>*{border-bottom:1px solid var(--line)}}
+
+/* Seções */
+section{padding:72px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(44px,7vw,84px)}
+.sec-h p{color:var(--muted);max-width:380px;line-height:1.55;font-size:15px}
+
+/* Manifesto azul colonial */
+.manifesto{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:0}
+.manifesto::before,.manifesto::after{content:"";position:absolute;left:0;right:0;height:14px;background:
+  radial-gradient(circle at 10px 0,#fff 6px,transparent 7px) 0 0/20px 14px repeat-x}
+.manifesto::before{top:0}
+.manifesto::after{bottom:0;transform:scaleY(-1)}
+.manifesto .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+.manifesto h2{font-size:clamp(46px,7vw,96px)}
+.manifesto h2 .script{display:block;font-size:.55em;color:var(--gold-hi);margin-bottom:6px}
+.manifesto p{font-size:17px;line-height:1.7;color:#ffffffd0;margin-top:20px;max-width:520px}
+.manifesto .frame{position:relative;border-radius:200px 200px 14px 14px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px #0005;aspect-ratio:3/4}
+.manifesto .frame img{width:100%;height:100%;object-fit:cover}
+.manifesto .seal{position:absolute;right:-6px;bottom:24px;width:110px;height:110px;border-radius:50%;background:var(--ink);display:grid;place-items:center;text-align:center;border:2px solid var(--gold);animation:spin 18s linear infinite}
+.manifesto .seal span{font-family:Anton;font-size:26px;color:var(--gold-hi)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.manifesto .wrap{grid-template-columns:1fr}.manifesto .frame{max-width:360px;margin:0 auto}}
+
+/* Dupla (vermelho x verde) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo a{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;color:#fff}
+.duo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.duo a:hover img{transform:scale(1.05)}
+.duo .cap{position:absolute;inset:auto 0 0 0;padding:26px;background:linear-gradient(180deg,transparent,#000c)}
+.duo .cap h3{font-size:clamp(34px,5vw,58px)}
+.duo .cap span{font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--gold-hi)}
+.duo .tagc{position:absolute;top:18px;left:18px;font-size:11px;font-weight:800;letter-spacing:.16em;padding:7px 11px;border-radius:999px;background:#fff;color:var(--ink)}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+
+/* Produtos */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:10px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.12em;border:1.5px solid var(--ink)}
+.chip.on{background:var(--ink);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{text-align:left;width:100%;display:block}
+.card .ph{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--cream-2)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.card .ph img.b{opacity:0}
+.card:hover .ph img.b{opacity:1}
+.card:hover .ph img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.14em;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--cream)}
+.badge.g{background:var(--goldgrad);color:var(--ink)}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;background:#f3e6d1f0;color:var(--ink);border-radius:999px;padding:11px;font-size:11px;font-weight:800;letter-spacing:.14em;text-align:center;transform:translateY(130%);transition:transform .3s}
+.card:hover .quick{transform:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .row{flex-direction:column;gap:4px}.card .nm{font-size:13px}.card .pr{font-size:19px}}
+.card .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:12px}
+.card .nm{font-weight:700;font-size:15px;line-height:1.3}
+.card .md{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700;margin-top:4px;text-transform:uppercase}
+.card .pr{font-family:Anton;font-size:22px;white-space:nowrap}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #0002}
+
+/* Lookbook */
+.lookbook{background:var(--ink);color:var(--cream)}
+.lookbook .sec-h p{color:#f3e6d199}
+.lb-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;scrollbar-width:none}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-item{flex:0 0 clamp(240px,28vw,340px);scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;cursor:zoom-in}
+.lb-item img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05);transition:transform .8s}
+.lb-item:hover img{transform:scale(1.05)}
+.lb-item span{position:absolute;left:14px;bottom:12px;font-family:Anton;font-size:20px;color:#fff;text-shadow:0 2px 12px #000a}
+.lb-nav{display:flex;gap:8px}
+.lb-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid #f3e6d155;color:var(--cream);font-size:18px}
+.lightbox{position:fixed;inset:0;background:#000e;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:90vh;border-radius:12px}
+
+/* Revenda */
+.resell{background:var(--ink);color:var(--cream);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.resell .tx{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.resell h3{font-size:clamp(46px,6vw,80px)}
+.resell p{color:#f3e6d1b0;line-height:1.6;max-width:440px}
+.resell ul{list-style:none;display:grid;gap:8px;font-size:14px}
+.resell li::before{content:"— ";color:var(--gold)}
+.resell .im{position:relative;min-height:340px}
+.resell .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media(max-width:820px){.resell{grid-template-columns:1fr}.resell .tx{padding:34px 24px}}
+
+/* Footer */
+footer.ft{background:var(--blue-2);color:#ffffffcc;padding:60px 0 28px;margin-top:72px;position:relative}
+footer.ft .big{font-family:Anton;font-size:clamp(90px,20vw,260px);line-height:.8;color:#ffffff10;letter-spacing:.02em;margin-bottom:30px;user-select:none}
+footer.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px;font-size:14px}
+footer.ft h4{color:var(--gold-hi);font-size:11px;letter-spacing:.24em;margin-bottom:12px}
+footer.ft li{list-style:none;margin:7px 0}
+footer.ft .bottom{border-top:1px solid #ffffff1c;margin-top:34px;padding-top:18px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){footer.ft .cols{grid-template-columns:1fr}}
+
+.wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px #25d36666;z-index:40}
+
+/* Reveal ao rolar */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+
+/* Modal produto */
+.overlay{position:fixed;inset:0;background:#000a;z-index:90;display:none;align-items:center;justify-content:center;padding:14px}
+.overlay.open{display:flex}
+.modal{background:var(--cream);border-radius:24px;max-width:960px;width:100%;max-height:94vh;overflow:auto;display:grid;grid-template-columns:1.05fr .95fr;position:relative}
+.gal{position:relative;background:var(--cream-2);overflow:hidden}
+.gal .main{aspect-ratio:3/4;width:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.thumbs button{flex:0 0 58px;height:76px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.6}
+.thumbs button.on{border-color:var(--ink);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.det{padding:30px;display:flex;flex-direction:column;gap:16px}
+.det .crumb{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:800}
+.det h3{font-size:42px}
+.det .price{font-family:Anton;font-size:34px}
+.det .inst{font-size:13px;color:var(--muted);margin-top:-10px}
+.lbl{font-size:11px;letter-spacing:.18em;font-weight:800}
+.lbl span{color:var(--muted);letter-spacing:.04em;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt{border:1.5px solid #16191b33;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;min-width:48px;justify-content:center}
+.opt i{width:16px;height:16px;border-radius:50%;border:1px solid #0003}
+.opt.on{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.add{background:var(--ink);color:var(--cream);border-radius:999px;padding:17px;font-weight:800;letter-spacing:.12em;font-size:13px}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.hint{font-size:12px;color:var(--muted)}
+.desc{font-size:14px;line-height:1.65;color:#3b3530}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:var(--cream);display:grid;place-items:center;box-shadow:0 2px 12px #0003;font-size:16px}
+@media(max-width:780px){.modal{grid-template-columns:1fr}.det h3{font-size:34px}}
+
+/* Carrinho */
+#scrim{position:fixed;inset:0;background:#0008;z-index:95;display:none}#scrim.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--cream);z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.items{flex:1;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.ci{display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center}
+.ci img{width:66px;height:86px;border-radius:10px;object-fit:cover}
+.ci b{font-size:14px;display:block}.ci small{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid #16191b33}
+.dr-f{padding:18px 22px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tot b{font-family:Anton;font-size:30px}
+.empty{text-align:center;color:var(--muted);padding:70px 10px;font-size:14px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);opacity:0;background:var(--ink);color:var(--cream);padding:13px 20px;border-radius:999px;font-size:13px;font-weight:700;z-index:150;transition:transform .35s,opacity .35s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* Admin */
+#admin{display:none;position:fixed;inset:0;background:var(--cream);z-index:160;overflow:auto}
+#admin.open{display:block}
+.adm-top{background:var(--ink);color:var(--cream);padding:14px 0}
+.adm-top .wrap{display:flex;justify-content:space-between;align-items:center}
+.adm-grid{display:grid;grid-template-columns:1fr 380px;gap:18px;padding:22px 0 60px}
+.adm-list{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.adm-row{display:grid;grid-template-columns:52px 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.adm-row img{width:52px;height:66px;border-radius:8px;object-fit:cover}
+.adm-form{background:#fff;border-radius:16px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;align-self:start;position:sticky;top:16px}
+.adm-form label{font-size:12px;font-weight:700}
+.adm-form input,.adm-form textarea,.adm-form select{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:4px}
+.sm{font-size:12px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+@media(max-width:860px){.adm-grid{grid-template-columns:1fr}.adm-form{position:static}}
+
+/* ===== v3: abas, catálogo e mais vendidos ===== */
+.tabs{position:sticky;top:64px;z-index:45;background:#f3e6d1f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;border:1.5px solid transparent;color:#16191bb0}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--ink);color:var(--cream)}
+.tab .dotg{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #c9a24a33}
+.view{display:none}.view.on{display:block}
+section,[id]{scroll-margin-top:130px}
+
+/* Ilustrações */
+.card .ph.il,.gal.il,.ci .il,.adm-row .il,.tile .il{background:radial-gradient(120% 90% at 50% 30%,#fbf3e6 0,#eadbc2 70%,#dcc8a8 100%)}
+.card .ph svg{position:absolute;inset:8% 6% 6%;width:88%;height:86%}
+.ilnote{position:absolute;right:10px;bottom:10px;z-index:2;font-size:9px;font-weight:700;letter-spacing:.12em;color:#16191b80;text-transform:uppercase}
+.gal .art{aspect-ratio:3/4;display:grid;place-items:center}
+.gal .art svg{width:82%;height:82%}
+
+/* Categorias (home + catálogo) */
+.cattiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1.05;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;text-align:left;transition:transform .25s}
+.tile:hover{transform:translateY(-4px)}
+.tile .il,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .il svg{position:absolute;inset:10% 12% 22%;width:76%;height:68%}
+.tile b{position:relative;font-family:Anton;font-size:28px;text-transform:uppercase;line-height:1}
+.tile small{position:relative;font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+.tile.photo b,.tile.photo small{color:#fff}
+.tile.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#000b)}
+.tile.photo b,.tile.photo small{z-index:2}
+@media(max-width:820px){.cattiles{grid-template-columns:1fr 1fr}}
+
+/* Catálogo */
+.cat-head{background:var(--ink);color:var(--cream);padding:54px 0 40px;position:relative;overflow:hidden}
+.cat-head h1{font-size:clamp(64px,11vw,150px)}
+.cat-head p{color:#f3e6d1a0;max-width:520px;margin-top:12px;line-height:1.6}
+.cat-head .ghost{position:absolute;right:-20px;bottom:-40px;font-family:Anton;font-size:260px;color:#ffffff07;line-height:1;pointer-events:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:#fff8;border:1.5px solid var(--line);border-radius:999px;padding:0 18px}
+.search input{border:0;outline:0;background:none;font:inherit;padding:13px 0;width:100%}
+.toolbar select{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:#fff8;height:48px}
+.count{font-size:13px;color:var(--muted);margin:4px 0 16px;font-weight:600}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none}
+
+/* Mais vendidos */
+.mv-head{padding:54px 0 10px}
+.mv-head h1{font-size:clamp(64px,11vw,150px)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:end;margin:56px 0 50px}
+.pod{position:relative;text-align:left;width:100%}
+.pod .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4}
+.pod.first .ph{aspect-ratio:3/4.3;box-shadow:0 26px 60px #8a6a2244;outline:3px solid var(--gold);outline-offset:4px}
+.pod .ph img{width:100%;height:100%;object-fit:cover}
+.pod .ph svg{position:absolute;inset:8% 6% 6%;width:88%;height:86%}
+.pod .rk{position:absolute;left:14px;top:6px;z-index:3;font-family:Anton;font-size:84px;line-height:1;-webkit-text-stroke:2px #fff;color:transparent;text-shadow:0 4px 20px #0004}
+.pod.first .rk{font-size:110px;color:transparent;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0}
+.pod .meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;align-items:flex-start}
+.pod .meta b{font-size:16px}.pod .meta small{display:block;font-size:11px;color:var(--muted);letter-spacing:.12em;font-weight:700;margin-top:4px;text-transform:uppercase}
+.pod .meta .pr{font-family:Anton;font-size:24px;white-space:nowrap}
+.crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold-lo)}
+@media(max-width:760px){.podium{grid-template-columns:1fr 1fr}.pod.first{grid-column:1/-1;order:-1}.crown{position:static;transform:none;display:block;margin-bottom:8px}}
+.ranklist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rrow{display:grid;grid-template-columns:54px 84px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#fff6;border:1px solid var(--line);text-align:left;width:100%;transition:background .2s}
+.rrow:hover{background:#fff}
+.rrow .n{font-family:Anton;font-size:40px;color:#16191b30;text-align:center}
+.rrow .th{position:relative;width:84px;height:104px;border-radius:12px;overflow:hidden}
+.rrow .th img{width:100%;height:100%;object-fit:cover}
+.rrow .th svg{position:absolute;inset:8%;width:84%;height:84%}
+.rrow b{font-size:15px;display:block}.rrow small{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+.rrow .pr{font-family:Anton;font-size:22px;white-space:nowrap}
+.trend{display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:800;color:#2f7d4a;margin-top:6px;letter-spacing:.04em}
+@media(max-width:820px){.ranklist{grid-template-columns:1fr}.rrow{grid-template-columns:36px 70px 1fr auto}.rrow .th{width:70px;height:88px}.rrow .n{font-size:30px}}
+
+/* Rail (home) */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.rail::-webkit-scrollbar{display:none}
+.see{font-size:12px;font-weight:800;letter-spacing:.14em;border-bottom:2px solid var(--gold);padding-bottom:3px}
+.newtag{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--gold-hi);font-size:11px;font-weight:800;letter-spacing:.2em;padding:7px 12px;border-radius:999px}
+
+
+/* ===== v4: menos "cara de IA" ===== */
+:root{--cream:#f5f5f2;--cream-2:#e9e7e1;--line:#16191b24}
+body{font-family:Archivo,system-ui,sans-serif}
+body::after{display:none}
+.gold-text{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--gold)!important;-webkit-text-fill-color:currentColor;animation:none!important}
+#splash .lg{color:var(--gold)}
+.btn{border-radius:0;letter-spacing:.06em}
+.btn:hover{transform:none;opacity:.85}
+.btn-gold{background:var(--gold)!important;color:var(--ink);animation:none!important;box-shadow:none}
+.cart-btn,.chip,.tab,.drop,.search,.toolbar select,.opt,.add,.quick,.badge,.sm,.qty button,.x,.newtag{border-radius:0!important}
+.card .ph,.duo a,.lb-item,.resell,.tile,.pod .ph,.rrow,.rrow .th,.modal,.thumbs button,.manifesto .frame,.adm-list,.adm-form,.ci .th,.lightbox img{border-radius:0!important}
+.badge.g{background:var(--gold)!important}
+.manifesto::before,.manifesto::after{display:none}
+.manifesto .frame{border:0;box-shadow:none;aspect-ratio:4/5}
+.manifesto .seal{display:none}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+.hero .vert{display:none}
+.hero .ph img{animation:none;transform:none}
+.card:hover .ph img,.duo a:hover img,.lb-item:hover img{transform:none}
+.card .ph img{transition:opacity .3s}
+.tile:hover{transform:none}
+.tile:hover b{text-decoration:underline}
+.pod.first .ph{box-shadow:none;outline:3px solid var(--ink);outline-offset:0}
+.pod.first .rk{background:none!important;-webkit-background-clip:border-box!important;color:var(--gold)!important}
+.trend,.tab .dotg{display:none}
+.drop{background:transparent}
+.marq span{margin:0 28px}
+.see{border-bottom:2px solid var(--ink)}
+header.top{background:#f5f5f2f0}
+.tabs{background:#f5f5f2f0}
+.duo .tagc{border-radius:0}
+.card .ph.il,.gal.il,.ci .il,.adm-row .il,.tile .il,.ci .th.il,.rrow .th.il,.pod .ph.il{background:#e9e7e1!important}
+/* ===== Painel admin v5 (mesmo padrão visual do site) ===== */
+#admin{display:none;position:fixed;inset:0;z-index:160;background:var(--cream);overflow:hidden;font-family:Archivo,system-ui,sans-serif;color:var(--ink)}
+#admin.open{display:block}
+.adm-login{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);padding:20px}
+.adm-login .box{background:var(--cream);width:min(420px,100%);padding:36px 32px;display:flex;flex-direction:column;gap:14px}
+.adm-login .mk{font-family:Anton;font-size:56px;color:var(--blue-2);line-height:1}
+.adm-login h2{font-family:Anton;font-size:30px;text-transform:uppercase;line-height:1}
+#admReal:not([style*="none"]){display:flex!important}
+.adm-login p{font-size:13px;color:var(--muted);line-height:1.55}
+#admShell{display:grid;grid-template-columns:250px 1fr;height:100%}
+.adm-side{background:var(--ink);color:var(--cream);display:flex;flex-direction:column;padding:22px 14px;gap:4px;overflow:auto}
+.adm-side .brand{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.adm-side .brand .mk{font-family:Anton;font-size:30px;color:var(--gold);line-height:1}
+.adm-side .brand small{display:block;font-size:10px;letter-spacing:.24em;font-weight:700;color:#f5f5f299;line-height:1.4}
+.adm-side a,.adm-side button{display:flex;align-items:center;gap:12px;padding:11px 12px;font-size:14px;font-weight:600;color:#f5f5f2bb;border-left:3px solid transparent;text-align:left;width:100%}
+.adm-side a:hover,.adm-side button:hover{color:#fff;background:#ffffff0d}
+.adm-side a.on{color:#fff;background:#ffffff12;border-left-color:var(--gold)}
+.adm-side .sep{margin-top:auto;border-top:1px solid #ffffff1a;padding-top:10px}
+#admMain{overflow:auto;padding:34px 38px 80px}
+.adm-mtop{display:none}
+.a-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.a-head h1{font-family:Anton;font-size:44px;text-transform:uppercase;line-height:1}
+.a-head p{color:var(--muted);font-size:14px;margin-top:6px}
+.a-btn{background:var(--ink);color:var(--cream);padding:12px 18px;font-size:13px;font-weight:700;letter-spacing:.04em;display:inline-flex;align-items:center;gap:6px}
+.a-btn:hover{background:#000}
+.a-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.a-sm{font-size:12px;font-weight:700;padding:7px 11px;border:1px solid var(--line);background:#fff;color:var(--ink);display:inline-block}
+.a-sm.danger{color:var(--red);border-color:#b81d2440}
+.a-link{font-weight:700;font-size:13px;border-bottom:2px solid var(--gold)}
+.a-card{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:16px}
+.a-card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.a-card-h h2{font-size:17px;font-weight:800}
+.a-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.a-stat{background:#fff;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--ink)}
+.a-stat small{font-size:13px;color:var(--muted);font-weight:600}
+.a-stat b{font-family:Anton;font-size:44px;line-height:1}
+.a-stat.warn{border-top-color:var(--gold)}
+.a-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.a-two .a-card{margin-bottom:16px}
+.a-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.a-tbl th{text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 10px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.a-tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.a-tbl .c{text-align:center}.a-tbl .r{text-align:right;white-space:nowrap}
+.a-tbl a:hover b,.a-tbl td>a:hover{text-decoration:underline}
+.a-tbl .a-sub td{font-family:Anton;font-size:18px;text-transform:uppercase;padding-top:18px;border-bottom:1.5px solid var(--ink)}
+.a-scroll{overflow-x:auto}
+.a-tbl td.nmc{min-width:210px}
+.a-mname{font-weight:700!important}
+.a-th{width:44px;height:54px;overflow:hidden;position:relative;background:var(--cream-2);flex:none}
+.a-th img{width:100%;height:100%;object-fit:cover}
+.a-th svg{position:absolute;inset:4%;width:92%;height:92%}
+.a-pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;background:#16191b12;color:var(--ink)}
+.a-pill.ok{background:#2f7d4a1c;color:#25603a}
+.a-gold{color:var(--gold-lo);font-weight:700}
+.a-warn{color:var(--red);font-weight:700}
+.a-mut{color:var(--muted);font-size:13px}
+.a-list{list-style:none}
+.a-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.a-sw{width:42px;height:24px;background:#16191b30;position:relative;transition:background .2s}
+.a-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;transition:transform .2s}
+.a-sw.on{background:var(--ink)}.a-sw.on::after{transform:translateX(18px);background:var(--gold)}
+.a-in{width:100%;font:inherit;font-weight:400;font-size:14px;border:1.5px solid var(--line);padding:11px 12px;background:#fff;color:var(--ink);margin-top:6px}
+.a-in:focus{outline:none;border-color:var(--ink)}
+.a-search{max-width:420px;margin:0 0 14px}
+.a-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.a-form label,.a-lbl{font-size:13px;font-weight:700;display:block}
+.a-form .full{grid-column:1/-1}
+label.chk{display:flex!important;align-items:center;gap:10px;font-weight:600}
+label.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.a-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.a-row .a-in{margin:0;max-width:340px}
+.a-flex{display:flex;gap:10px;align-items:center}
+.a-model{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.a-model-h{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.a-mname{max-width:320px;margin:0;font-weight:700}
+.a-photos{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.a-ph{position:relative;width:110px;height:138px;background:var(--cream-2);overflow:hidden}
+.a-ph img{width:100%;height:100%;object-fit:cover}
+.a-ph.il svg{position:absolute;inset:6%;width:88%;height:88%}
+.a-ph-act{position:absolute;left:0;right:0;bottom:0;display:flex;background:#16191bd9}
+.a-ph-act button{flex:1;color:#fff;font-size:13px;padding:6px 0}
+.a-ph-act button:hover{background:#000}
+.a-cover{position:absolute;top:0;left:0;background:var(--gold);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 6px}
+.a-drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px dashed #16191b55;padding:20px;text-align:center;cursor:pointer;font-size:14px;background:var(--cream)}
+.a-drop small{color:var(--muted);font-size:12px}
+.a-drop.over,.a-drop:hover{border-color:var(--ink);background:#fff}
+.a-grid td,.a-grid th{min-width:64px}
+.a-stock{width:36px;height:36px;border:1.5px solid var(--line);font-weight:800;color:#16191b70;background:#fff}
+.a-stock.on{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.a-banner{display:grid;grid-template-columns:260px 1fr;gap:20px}
+.a-bprev{position:relative;aspect-ratio:4/5;background:var(--cream-2);overflow:hidden}
+.a-bprev img{width:100%;height:100%;object-fit:cover}
+.a-bprev span{position:absolute;top:0;left:0;background:var(--ink);color:var(--gold);font-family:Anton;font-size:20px;padding:4px 10px}
+.a-empty{color:var(--muted);text-align:center;padding:40px}
+.a-rank{list-style:none}
+.a-rank li{display:grid;grid-template-columns:34px 44px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.a-rank .n{font-family:Anton;font-size:24px;color:#16191b40;text-align:center}
+.a-rank li.top .n{color:var(--gold-lo)}
+.a-rank .nm{font-size:14px;font-weight:700}.a-rank .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.a-checks{display:grid;gap:8px;max-height:480px;overflow:auto;font-size:14px}
+.a-pass{font-family:Anton;font-size:56px;letter-spacing:.08em;line-height:1;margin-bottom:10px}
+.a-wh{max-width:130px;margin:0;text-align:right}
+@media(max-width:900px){
+  #admShell{grid-template-columns:1fr}
+  .adm-side{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:5;transform:translateX(-100%);transition:transform .25s}
+  .adm-side.open{transform:none}
+  .adm-mtop{display:flex;justify-content:space-between;align-items:center;margin:-34px -38px 20px;padding:12px 18px;background:var(--ink);color:var(--cream);position:sticky;top:-34px;z-index:4}
+  .adm-mtop .mk{font-family:Anton;font-size:24px;color:var(--gold)}
+  #admMain{padding:34px 18px 80px}
+  .adm-mtop{margin:-34px -18px 20px}
+  .a-stats{grid-template-columns:1fr 1fr}.a-two,.a-form,.a-banner{grid-template-columns:1fr}
+  .a-head h1{font-size:34px}
+}
+/* Site: oferta relâmpago, preço riscado, pontos do banner */
+s.old,.pr s,.price s{color:var(--muted);font-family:Archivo,sans-serif;font-size:.6em;font-weight:600;margin-right:4px}
+.oferta{background:var(--red);color:#fff;cursor:pointer}
+.oferta .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.oferta .t{font-family:Anton;font-size:26px;text-transform:uppercase;line-height:1}
+.oferta .nm{font-weight:700;font-size:15px}
+.oferta .pv{font-family:Anton;font-size:28px}.oferta .pv s{color:#ffffffaa;font-size:.6em}
+.oferta .cd{font-family:Anton;font-size:30px;background:#00000030;padding:6px 12px;letter-spacing:.04em}
+.oferta .go{background:#fff;color:var(--red);font-weight:800;font-size:12px;letter-spacing:.1em;padding:12px 16px}
+.hdots{display:flex;gap:8px;margin-top:6px}
+.hdots button{width:28px;height:4px;background:#ffffff40}
+.hdots button.on{background:var(--gold)}
+
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="in"><div class="lg gold-text">GOLDEN</div><small>MIL E UM · 1001.</small></div></div>
+
+<div class="demo-bar">Demonstração · site criado pela BB Agency</div>
+<div class="marq"><div class="t" id="marq"></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#novidades" class="logo" aria-label="Início"><span class="mark">1001.</span><span class="txt">MIL E UM<br>CLOTHING</span></a>
+    <nav class="links">
+      <a href="#novidades">NOVIDADES</a><a href="#catalogo">CATÁLOGO</a><a href="#mais-vendidos">MAIS VENDIDOS</a><a href="#revenda">REVENDA</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      SACOLA <span class="n" id="cartN">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="tabs"><div class="wrap">
+  <a class="tab" data-tab="home" href="#novidades"><span class="dotg"></span>NOVIDADES · GOLDEN</a>
+  <a class="tab" data-tab="catalogo" href="#catalogo">CATÁLOGO</a>
+  <a class="tab" data-tab="mais" href="#mais-vendidos">MAIS VENDIDOS</a>
+</div></div>
+
+<div class="view on" id="v-home">
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="ph"><img id="heroImg" alt="Modelo vestindo camiseta verde-musgo MIL UM da Golden Collection"></div>
+  <div class="copy">
+    <div class="drop" id="drop">
+      <div><div class="lb">DROP 2 · SÁBADO 19/12</div><div class="cd" id="cd"></div></div>
+    </div>
+    <div class="pre" id="hK" style="font-size:13px;font-weight:700;letter-spacing:.14em"></div>
+    <h1 class="anton"><span class="gold-text" id="hT"></span><span class="col" id="hS"></span></h1>
+    <p class="lead" id="hX"></p>
+    <div class="ctas">
+      <a href="#pecas" class="btn btn-gold" id="hC"></a>
+      <a href="#catalogo" class="btn btn-line" id="hC2">VER CATÁLOGO</a>
+    </div>
+    <div class="hdots" id="hDots"></div>
+  </div>
+  <div class="vert">CRAFT FOR THE ORIGINS · BEYOND HORIZONS · TIMELESS</div>
+</div>
+
+<div class="perks">
+  <a href="#" data-wa="varejo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><b>Compra pelo WhatsApp</b><small>Monte a sacola e finalize na conversa</small></span></a>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Pedidos saindo todo dia</b><small>Enviamos pra todo o Brasil</small></span></div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg><span><b>Edição Golden</b><small>Peças limitadas do drop</small></span></div>
+  <a href="#revenda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg><span><b>Atacado pra revenda</b><small>Seja um revendedor 1001</small></span></a>
+</div>
+
+<div class="oferta" id="oferta" style="display:none"><div class="wrap">
+  <div><div class="t">Oferta relâmpago</div><div class="nm" id="ofNm"></div></div>
+  <div class="pv" id="ofPr"></div>
+  <div class="a-flex" style="gap:12px"><span style="font-size:12px;font-weight:700;letter-spacing:.1em">TERMINA EM</span><span class="cd" id="ofCd">00:00:00</span><span class="go">VER PEÇA</span></div>
+</div></div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="colecao">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="anton">Feito pras<br>origens.</h2>
+      <p>A Golden Collection foi fotografada entre os casarões coloniais, com o azul das janelas, a parede caiada e o dourado nos detalhes. Vermelho e verde-musgo, estampa <b>MIL UM</b> em stencil e a assinatura <i>Mil e Um Clothing Co.</i> Peça pesada, caimento oversized e acabamento de marca.</p>
+      <div class="ctas" style="margin-top:26px"><a href="#pecas" class="btn btn-gold">VER AS PEÇAS</a></div>
+    </div>
+    <div class="rv" style="position:relative">
+      <div class="frame"><img data-img="g11" alt="Dupla da Golden Collection em frente ao casarão azul"></div>
+      <div class="seal"><span>1001.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DUO -->
+<section>
+  <div class="wrap">
+    <div class="sec-h rv"><h2 class="anton">Escolha o<br>seu lado</h2><p>Duas cores, a mesma presença. O vermelho que chama atenção e o verde-musgo que impõe respeito.</p></div>
+    <div class="duo">
+      <a href="#" class="rv" data-open="p1" data-m="0"><img data-img="g02" alt="Camiseta vermelha MIL UM"><span class="tagc">VERMELHO</span><div class="cap"><span>OVERSIZED MIL UM</span><h3 class="anton">Sangue<br>quente</h3></div></a>
+      <a href="#" class="rv" data-open="p2" data-m="0"><img data-img="g06" alt="Camiseta verde Clothing Co. vista de costas"><span class="tagc">VERDE-MUSGO</span><div class="cap"><span>CLOTHING CO.</span><h3 class="anton">Craft for<br>the origins</h3></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- PEÇAS -->
+<section id="pecas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-h rv"><h2 class="anton">As peças<br>do drop</h2><p>Escolha cor e tamanho, coloque na sacola e finalize no WhatsApp. Sem cadastro, sem complicação.</p></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 class="anton" style="margin-top:0">Golden<br>Collection</h2></div>
+      <div class="lb-nav"><button id="lbPrev" aria-label="Anterior">←</button><button id="lbNext" aria-label="Próxima">→</button></div></div>
+  </div>
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="wrap" style="margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <span class="eyebrow" style="color:#f3e6d180">#USEMILEUM</span>
+    <a class="btn btn-line" href="https://www.instagram.com/mileumclothing/" target="_blank" rel="noopener">SEGUIR @MILEUMCLOTHING</a>
+  </div>
+</section>
+
+<!-- EXPLORE O CATÁLOGO -->
+<section>
+  <div class="wrap">
+    <div class="sec-h rv"><div><h2 class="anton" style="margin-top:0">Explore o<br>catálogo</h2></div><a href="#catalogo" class="see">VER CATÁLOGO COMPLETO</a></div>
+    <div class="cattiles rv" id="homeCats"></div>
+  </div>
+</section>
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-h rv"><div><h2 class="anton" style="margin-top:0">Mais<br>vendidos</h2></div><a href="#mais-vendidos" class="see">VER RANKING COMPLETO</a></div>
+    <div class="rail" id="homeBest"></div>
+  </div>
+</section>
+</div><!-- /v-home -->
+
+<!-- CATÁLOGO -->
+<div class="view" id="v-catalogo">
+  <div class="cat-head"><div class="wrap">
+    
+    <h1 class="anton" style="margin-top:0">Catálogo</h1>
+    <p>Roupas, calçados, bonés, carteiras, bolsas e perfumes. <span id="catCount"></span>. Escolha, coloque na sacola e finalize no WhatsApp.</p>
+    <div class="ghost">1001</div>
+  </div></div>
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <div class="toolbar">
+        <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Buscar peça, ex.: boné, perfume, tênis"></label>
+        <select id="sort" aria-label="Ordenar"><option value="dest">Destaques</option><option value="mv">Mais vendidos</option><option value="low">Menor preço</option><option value="high">Maior preço</option><option value="az">Nome (A a Z)</option></select>
+      </div>
+      <div class="chips" id="catChips"></div>
+      <div class="count" id="count"></div>
+      <div class="grid" id="catGrid"></div>
+      <p class="hint" style="margin-top:22px">Peças da Golden Collection com fotos reais do lookbook. Nas demais, imagens meramente ilustrativas.</p>
+    </div>
+  </section>
+</div>
+
+<!-- MAIS VENDIDOS -->
+<div class="view" id="v-mais">
+  <div class="mv-head"><div class="wrap">
+    
+    <h1 class="anton" style="margin-top:0">Mais vendidos</h1>
+    <p class="hint" style="font-size:15px;max-width:520px;margin-top:10px">Os queridinhos de quem já é 1001. Filtre por categoria e veja o que mais sai na loja.</p>
+  </div></div>
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="chips" id="mvChips"></div>
+      <div class="podium" id="podium"></div>
+      <div class="ranklist" id="rankList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- REVENDA -->
+<section id="revenda">
+  <div class="wrap">
+    <div class="resell rv">
+      <div class="tx">
+        
+        <h3 class="anton">Venha você<br>também ser 1001.</h3>
+        <p>Leve a Golden Collection pra sua loja. Nossos revendedores estão indicando outros lojistas e os pedidos saem de domingo a domingo.</p>
+        <ul><li>Grade completa e reposição constante</li><li>Drops novos toda semana</li><li>Atendimento direto no WhatsApp do atacado</li></ul>
+        <div class="ctas"><a href="#" data-wa="atacado" class="btn btn-gold">QUERO REVENDER</a></div>
+      </div>
+      <div class="im"><img data-img="g03" alt="Dois modelos com peças da Golden Collection"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="big">MIL E UM</div>
+    <div class="cols">
+      <div>
+        <div class="logo"><span class="mark" style="color:#fff">1001.</span><span class="txt" style="color:#fff">MIL E UM<br>CLOTHING</span></div>
+        <p style="margin-top:14px;max-width:340px;line-height:1.65">Venha você também ser 1001. ⚡ Roupas, calçados, bonés, carteiras, bolsas e perfumes. Novidade: Golden Collection.</p>
+      </div>
+      <div><h4>ATENDIMENTO</h4><ul>
+        <li><a href="#" data-wa="varejo">WhatsApp varejo</a></li>
+        <li><a href="#" data-wa="atacado">WhatsApp atacado</a></li>
+        <li><a href="mailto:mileumclothing.sac@gmail.com">mileumclothing.sac@gmail.com</a></li></ul></div>
+      <div><h4>REDES</h4><ul>
+        <li><a href="https://www.instagram.com/mileumclothing/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://facebook.com/mileumclothing" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://linktr.ee/mileumclothing" target="_blank" rel="noopener">Linktree</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© <span id="yr"></span> Mil e Um Clothing · 1001.</span><span>Demonstração · BB Agency · <a href="#admin/dash" style="text-decoration:underline">Painel da loja</a></span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" data-wa="varejo" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+
+<div class="lightbox" id="lightbox"><img id="lbImg" alt=""></div>
+
+<div class="overlay" id="pm" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="x" id="pmClose" aria-label="Fechar">✕</button>
+    <div class="gal" style="position:relative"><img class="main" id="pmMain" alt=""><div class="art" id="pmArt" style="display:none;position:relative"></div><div class="thumbs" id="pmThumbs"></div></div>
+    <div class="det">
+      <div class="crumb" id="pmCrumb"></div>
+      <h3 class="anton" id="pmName"></h3>
+      <div class="price" id="pmPrice"></div>
+      <div class="inst" id="pmInst"></div>
+      <div><div class="lbl">COR <span id="pmColor"></span></div><div class="opts" id="pmModels"></div></div>
+      <div><div class="lbl" id="pmSizeLbl">TAMANHO</div><div class="opts" id="pmSizes"></div></div>
+      <button class="add" id="pmAdd" disabled>ADICIONAR À SACOLA</button>
+      <div class="hint" id="pmHint">Escolha um tamanho pra continuar.</div>
+      <p class="desc" id="pmDesc"></p>
+    </div>
+  </div>
+</div>
+
+<div id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola">
+  <div class="dr-h"><b class="anton" style="font-size:26px">Sua sacola</b><button id="closeCart" aria-label="Fechar">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="dr-f">
+    <div class="tot"><span class="eyebrow">Total</span><b id="tot">R$ 0,00</b></div>
+    <button class="add" style="width:100%" id="checkout">FINALIZAR NO WHATSAPP</button>
+    <p class="hint" style="margin-top:8px;text-align:center">O pedido abre pronto na conversa com a loja.</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<div id="admin">
+  <div class="adm-login" id="admLogin">
+    <div class="box">
+      <span class="mk">1001.</span>
+      <h2>Painel da loja</h2>
+      <p>Aqui você cadastra as peças, as fotos e o estoque, troca os banners e controla a oferta relâmpago e o atacado.</p>
+      <p id="admDemo"><b>Demonstração:</b> entre sem senha. Na versão publicada, o acesso é com e-mail e senha.</p>
+      <div id="admReal" style="display:none;flex-direction:column;gap:10px">
+        <label class="a-lbl">E-mail<input class="a-in" id="lEmail" type="email" autocomplete="username"></label>
+        <label class="a-lbl">Senha<input class="a-in" id="lPass" type="password" autocomplete="current-password"></label>
+      </div>
+      <div id="lErr" style="color:var(--red);font-size:13px;font-weight:600;min-height:1em"></div>
+      <button class="a-btn" data-act="login" style="justify-content:center;padding:15px">Entrar no painel</button>
+      <a href="#novidades" class="a-link" style="align-self:center">Voltar para a loja</a>
+    </div>
+  </div>
+  <div id="admShell" style="display:none">
+    <aside class="adm-side" id="admSide">
+      <div class="brand"><span class="mk">1001.</span><small>MIL E UM<br>PAINEL DA LOJA</small></div>
+      <a href="#admin/dash" data-adm="dash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Dashboard</a>
+      <a href="#admin/pecas" data-adm="pecas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3c-1 2-2 3-4 3S9 5 8 3z"/></svg>Peças</a>
+      <a href="#admin/banners" data-adm="banners"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5"/></svg>Banners</a>
+      <a href="#admin/vitrine" data-adm="vitrine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Vitrine e ranking</a>
+      <a href="#admin/oferta" data-adm="oferta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Oferta relâmpago</a>
+      <a href="#admin/atacado" data-adm="atacado"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg>Atacado</a>
+      <div class="sep">
+        <a href="#novidades"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 3h7v7M10 14L21 3M19 14v7H3V5h7"/></svg>Ver a loja</a>
+        <button data-act="reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Restaurar exemplo</button>
+        <button data-act="logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15 3h6v18h-6M10 17l5-5-5-5M15 12H3"/></svg>Sair</button>
+      </div>
+    </aside>
+    <main id="admMain"></main>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPA = window.MILEUM_CONFIG || {url:"",key:""};
+const sb=(SUPA.url&&SUPA.key&&window.supabase)?window.supabase.createClient(SUPA.url,SUPA.key):null;
+const IMG = {"g01": "g01.jpg", "g02": "g02.jpg", "g03": "g03.jpg", "g04": "g04.jpg", "g05": "g05.jpg", "g06": "g06.jpg", "g07": "g07.jpg", "g08": "g08.jpg", "g09": "g09.jpg", "g10": "g10.jpg", "g11": "g11.jpg", "g12": "g12.jpg"};
+/* ============ CONFIG DA LOJA ============ */
+const STORE = {
+  // Confirme os números com a loja (55 + DDD + número)
+  waVarejo: "5573981504190",
+  waAtacado: "5573981504190",
+  drop2: "2026-12-19T00:00:00-03:00"
+};
+const CATS = [
+  {id:"camisetas",nm:"Camisetas",art:"tee"},
+  {id:"bermudas",nm:"Bermudas",art:"short"},
+  {id:"calcados",nm:"Calçados",art:"sneaker"},
+  {id:"bones",nm:"Bonés",art:"cap"},
+  {id:"carteiras",nm:"Carteiras",art:"wallet"},
+  {id:"bolsas",nm:"Bolsas",art:"shoulder"},
+  {id:"perfumes",nm:"Perfumes",art:"perfume"},
+  {id:"looks",nm:"Looks",art:"tee"}
+];
+const SIZES = {camisetas:["P","M","G","GG","XG"],bermudas:["38","40","42","44","46"],looks:["P","M","G","GG","XG"],calcados:["37","38","39","40","41","42","43","44"],perfumes:["100 ml"]};
+const sizesOf = c => SIZES[c] || ["Único"];
+const SW = {"Vermelho":"#b81d24","Verde-musgo":"#34433a","Off-white":"#efe6d6","Preto":"#16191b","Branco":"#f7f4ee","Areia":"#cdb994",
+  "Caramelo":"#9a5b2c","Marrom":"#5a3a28","Azul colonial":"#1c5fa8","Cinza":"#8b8d8f","Âmbar":"#c98a2b","Verde garrafa":"#1f3d2f",
+  "Camuflado":"linear-gradient(135deg,#5b5a45 0 30%,#3c3b2c 30% 55%,#7d7559 55% 80%,#2f2e22 80%)"};
+const solid = c => (SW[c]||"#777").startsWith("linear")?"#4b4a38":(SW[c]||"#777");
+
+/* Peças. Fotos reais = drop Golden. As demais usam ilustração (art).
+   Preços e ranking de vendas são EXEMPLOS da demonstração. */
+const SEED = [
+  // ---- Golden Collection (fotos reais)
+  {id:"g1",name:"Oversized Mil Um Stencil",price:149.9,cat:"camisetas",golden:1,badge:"GOLDEN",rank:1,out:["XG"],
+   models:[{c:"Vermelho",imgs:[["g02","50% 22%"],["g01","50% 22%"],["g03","38% 25%"]]},{c:"Verde-musgo",imgs:[["g04","50% 40%"],["g05","50% 30%"],["g03","70% 30%"]]}],
+   desc:"A estampa que abre o drop: MIL UM em stencil, com textura desgastada. Malha 100% algodão de gramatura pesada, gola canelada reforçada e modelagem oversized com ombro caído."},
+  {id:"g2",name:"Oversized Clothing Co.",price:149.9,cat:"camisetas",golden:1,badge:"GOLDEN",rank:3,out:[],
+   models:[{c:"Verde-musgo",imgs:[["g06","50% 40%"],["g08","50% 30%"],["g11","30% 50%"]]}],
+   desc:"Assinatura Mil e Um Clothing Co. nas costas, com \"Beyond horizons, timeless\" e \"Craft for the origins\". Logo no peito, malha encorpada e caimento amplo."},
+  {id:"g3",name:"Camiseta Golden Essential",price:119.9,cat:"camisetas",golden:1,badge:"NOVO",rank:6,out:["P"],
+   models:[{c:"Vermelho",imgs:[["g07","50% 40%"],["g09","50% 30%"],["g12","75% 40%"]]}],
+   desc:"O básico do drop: vermelho intenso, toque macio e logo 1001. discreto no peito. Combina com as correntes douradas e com qualquer bermuda da coleção."},
+  {id:"g4",name:"Bermuda Sarja Off-white",price:139.9,cat:"bermudas",golden:1,badge:"",rank:9,out:[],
+   models:[{c:"Off-white",imgs:[["g01","42% 78%",1.9],["g02","50% 82%",1.9]]}],
+   desc:"Bermuda em sarja com elastano, comprimento abaixo do joelho e caimento reto. Clara, limpa e perfeita com a oversized vermelha."},
+  {id:"g5",name:"Short Moletom Preto 1001",price:119.9,cat:"bermudas",golden:1,badge:"",rank:12,out:["46"],
+   models:[{c:"Preto",imgs:[["g09","52% 80%",2.1],["g10","74% 82%",2.3]]}],
+   desc:"Short em moletom leve com cordão, bolsos e logo 1001. bordado. Conforto pro dia todo."},
+  {id:"g6",name:"Bermuda Cargo Camuflada",price:159.9,cat:"bermudas",golden:1,badge:"ÚLTIMAS UNIDADES",rank:8,out:["38","40"],
+   models:[{c:"Camuflado",imgs:[["g10","34% 82%",2.3],["g12","40% 82%",2.3]]}],
+   desc:"Bermuda cargo em sarja camuflada com bolsos laterais. O contraponto street do verde-musgo."},
+  {id:"g7",name:"Look Golden Completo",price:269.9,cat:"looks",golden:1,badge:"GOLDEN",rank:11,out:[],
+   models:[{c:"Vermelho",imgs:[["g03","45% 40%"],["g01","50% 40%"]]},{c:"Verde-musgo",imgs:[["g12","30% 45%"],["g10","35% 45%"]]}],
+   desc:"Camiseta oversized + bermuda da coleção com preço especial. Vermelho com a bermuda off-white; verde-musgo com a camuflada. Informe o tamanho da bermuda na conversa."},
+  // ---- Catálogo (ilustrações)
+  {id:"c1",name:"Oversized 1001. Logo",price:129.9,cat:"camisetas",badge:"",rank:4,out:[],art:"tee-logo",models:[{c:"Branco"},{c:"Preto"},{c:"Azul colonial"},{c:"Areia"}],
+   desc:"O clássico da marca: logo 1001. no peito em silk de alta cobertura. Malha encorpada e modelagem oversized."},
+  {id:"c2",name:"Camiseta Mil e Um Script",price:109.9,cat:"camisetas",badge:"",rank:14,out:["XG"],art:"tee-script",models:[{c:"Off-white"},{c:"Preto"},{c:"Verde-musgo"}],
+   desc:"Modelagem regular com a assinatura Mil e Um em letra cursiva. Leve e confortável para os dias quentes."},
+  {id:"c3",name:"Short Tactel 1001",price:99.9,cat:"bermudas",badge:"",rank:15,out:[],art:"short",models:[{c:"Preto"},{c:"Azul colonial"},{c:"Verde-musgo"}],
+   desc:"Short tactel com forro, secagem rápida, cintura elástica e logo 1001. na perna."},
+  {id:"c4",name:"Tênis Court 1001",price:299.9,cat:"calcados",badge:"NOVO",rank:5,out:["37"],art:"sneaker",models:[{c:"Branco"},{c:"Preto"},{c:"Off-white"}],
+   desc:"Tênis cano baixo em couro sintético com sola vulcanizada e detalhe 1001. na lateral. Combina com qualquer look da coleção."},
+  {id:"c5",name:"Tênis Runner Origins",price:349.9,cat:"calcados",badge:"",rank:10,out:["44"],art:"runner",models:[{c:"Cinza"},{c:"Preto"},{c:"Areia"}],
+   desc:"Runner com solado robusto, cabedal em mesh e camurça e conforto para o dia inteiro."},
+  {id:"c6",name:"Chinelo Slide 1001",price:119.9,cat:"calcados",badge:"",rank:2,out:[],art:"slide",models:[{c:"Preto"},{c:"Off-white"},{c:"Caramelo"}],
+   desc:"Slide com palmilha anatômica macia e tira larga com 1001. em relevo. O queridinho do verão."},
+  {id:"c7",name:"Boné Dad Hat 1001",price:89.9,cat:"bones",badge:"",rank:7,out:[],art:"cap",models:[{c:"Preto"},{c:"Areia"},{c:"Azul colonial"},{c:"Off-white"}],
+   desc:"Dad hat em sarja com bordado 1001. frontal e regulagem traseira com fivela."},
+  {id:"c8",name:"Boné Trucker Mil e Um",price:99.9,cat:"bones",badge:"",rank:16,out:[],art:"trucker",models:[{c:"Preto"},{c:"Vermelho"}],
+   desc:"Trucker com tela traseira e assinatura Mil e Um bordada."},
+  {id:"c9",name:"Boné Aba Reta Golden",price:119.9,cat:"bones",badge:"GOLDEN",rank:13,out:[],art:"snap",models:[{c:"Preto"},{c:"Verde-musgo"}],
+   desc:"Snapback aba reta com bordado em linha dourada. Edição da Golden Collection."},
+  {id:"c10",name:"Carteira Slim Couro",price:79.9,cat:"carteiras",badge:"",rank:17,out:[],art:"wallet",models:[{c:"Preto"},{c:"Caramelo"},{c:"Marrom"}],
+   desc:"Carteira slim em couro com 6 divisórias para cartão, compartimento para notas e 1001. gravado."},
+  {id:"c11",name:"Porta-cartão 1001",price:59.9,cat:"carteiras",badge:"",rank:20,out:[],art:"cardholder",models:[{c:"Preto"},{c:"Caramelo"}],
+   desc:"Porta-cartão minimalista para quem anda leve. Couro com acabamento costurado à mão."},
+  {id:"c12",name:"Shoulder Bag 1001",price:129.9,cat:"bolsas",badge:"",rank:18,out:[],art:"shoulder",models:[{c:"Preto"},{c:"Verde-musgo"}],
+   desc:"Shoulder bag em nylon resistente com alça regulável, bolso frontal e logo 1001. bordado."},
+  {id:"c13",name:"Pochete Mil e Um",price:109.9,cat:"bolsas",badge:"",rank:21,out:[],art:"pochete",models:[{c:"Preto"},{c:"Areia"}],
+   desc:"Pochete para usar na cintura ou atravessada, com dois compartimentos e zíper reforçado."},
+  {id:"c14",name:"Mochila Origins",price:219.9,cat:"bolsas",badge:"",rank:22,out:[],art:"backpack",models:[{c:"Preto"},{c:"Cinza"}],
+   desc:"Mochila com compartimento acolchoado para notebook, bolsos laterais e logo 1001."},
+  {id:"c15",name:"Perfume Golden 100 ml",price:189.9,cat:"perfumes",badge:"GOLDEN",rank:19,out:[],art:"perfume",models:[{c:"Âmbar"}],
+   desc:"Fragrância amadeirada com notas de âmbar e especiarias. A essência da Golden Collection em frasco com tampa dourada."},
+  {id:"c16",name:"Perfume Origins 100 ml",price:169.9,cat:"perfumes",badge:"",rank:23,out:[],art:"perfume",models:[{c:"Verde garrafa"}],
+   desc:"Fragrância fresca e marcante, com notas cítricas e fundo de madeiras. Para usar todo dia."}
+];
+
+/* ============ ILUSTRAÇÕES (SVG) ============ */
+function lum(h){const c=h.replace("#","");const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);return (r*299+g*587+b*114)/1000}
+const inkOn=h=>lum(h)>150?"#16191b":"#f3e6d1";
+const shade=(h,a)=>{const c=h.replace("#","");let [r,g,b]=[0,2,4].map(i=>parseInt(c.substr(i,2),16));const f=v=>Math.max(0,Math.min(255,Math.round(v+a))).toString(16).padStart(2,"0");return "#"+f(r)+f(g)+f(b)};
+const GOLD='<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#8a6a22"/><stop offset=".4" stop-color="#f3d488"/><stop offset=".7" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a22"/></linearGradient>';
+function art(kind,colorName){
+  const c=solid(colorName),fg=inkOn(c),d=shade(c,-28),l=shade(c,22);
+  const shadow='<ellipse cx="150" cy="372" rx="110" ry="12" fill="#00000022"/>';
+  let g="";
+  switch(kind){
+    case "tee-logo": case "tee-script": case "tee":
+      g=`<path d="M100 70 L58 86 L22 136 L58 160 L76 140 L76 350 L224 350 L224 140 L242 160 L278 136 L242 86 L200 70 C190 92 110 92 100 70Z" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <path d="M100 70 C110 92 190 92 200 70" fill="none" stroke="${d}" stroke-width="7"/>
+      <path d="M76 140 L76 350" stroke="#0000000d" stroke-width="16"/>
+      ${kind==="tee-script"?`<text x="150" y="190" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="800" font-size="34" fill="${fg}">Mil e Um</text><text x="150" y="214" text-anchor="middle" font-family="Anton" font-size="16" letter-spacing="3" fill="${fg}">CLOTHING CO.</text>`
+      :`<text x="150" y="200" text-anchor="middle" font-family="Anton" font-size="46" fill="${fg}">1001.</text>`}`;break;
+    case "short":
+      g=`<path d="M70 90 L230 90 L250 300 L166 308 L150 190 L134 308 L50 300Z" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <rect x="70" y="90" width="160" height="22" fill="${d}"/><path d="M146 112 l-6 26 M154 112 l6 26" stroke="${fg}" stroke-width="2"/>
+      <text x="76" y="280" font-family="Anton" font-size="18" fill="${fg}">1001.</text>`;break;
+    case "sneaker": case "runner":{
+      const sole=kind==="runner"?`<path d="M36 288 C40 312 70 318 140 318 L262 318 C280 318 286 300 280 286 L36 280Z" fill="#f4efe6" stroke="#0002" stroke-width="2"/><path d="M40 300 L278 300" stroke="#0001" stroke-width="6"/>`
+        :`<rect x="34" y="282" width="252" height="30" rx="12" fill="#fbf8f2" stroke="#0002" stroke-width="2"/><path d="M40 296 L280 296" stroke="#0000000f" stroke-width="2"/>`;
+      g=`${sole}<path d="M34 286 C30 262 42 250 70 244 L118 234 C136 220 156 200 178 192 L214 186 C226 184 236 180 244 170 C258 170 266 180 268 196 L276 250 C282 264 284 274 284 286Z" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <path d="M214 186 C226 200 240 204 252 200" fill="none" stroke="${d}" stroke-width="3"/>
+      <path d="M150 204 L166 232 M168 196 L184 226 M186 190 L200 220" stroke="${kind==="runner"?shade(c,40):fg}" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M244 214 C254 236 262 258 264 284" fill="none" stroke="${d}" stroke-width="3"/>
+      <path d="M58 270 C110 250 190 250 248 268" fill="none" stroke="url(#gd)" stroke-width="6" stroke-linecap="round"/>
+      <text x="206" y="258" font-family="Anton" font-size="15" fill="${fg}" opacity=".85">1001.</text>`;break;}
+    case "slide":
+      g=`<path d="M34 300 C34 284 48 278 66 278 L250 272 C268 272 276 284 274 298 C272 312 260 318 244 318 L56 320 C42 320 34 312 34 300Z" fill="${d}"/>
+      <path d="M42 286 C46 280 56 278 66 278 L250 272 C262 272 270 278 272 286 C200 292 110 292 42 286Z" fill="${l}"/>
+      <path d="M96 282 C96 214 128 186 172 186 C220 186 246 214 248 276 Z" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <path d="M112 270 C114 222 138 202 172 202 C206 202 228 222 232 266" fill="none" stroke="${l}" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="172" y="248" text-anchor="middle" font-family="Anton" font-size="30" fill="${fg}">1001.</text>`;break;
+    case "cap": case "trucker": case "snap":{
+      const front=kind==="trucker"?"#f7f4ee":c,txtc=kind==="snap"?"url(#gd)":inkOn(front);
+      g=`${kind==="trucker"?`<path d="M150 130 C220 130 250 180 250 240 L150 240Z" fill="${c}"/><path d="M150 130 C220 130 250 180 250 240" fill="none" stroke="${d}" stroke-width="2"/><g stroke="${d}" stroke-width="1" opacity=".5">${[0,1,2,3,4,5,6].map(i=>`<line x1="${170+i*12}" y1="140" x2="${170+i*12}" y2="240"/>`).join("")}</g>`:""}
+      <path d="M60 240 C60 160 110 124 150 124 C${kind==="trucker"?"170 124 170 124 170 130 L170 240":"190 124 240 160 240 240"}Z" fill="${front}" stroke="${d}" stroke-width="2"/>
+      ${kind==="snap"?`<path d="M40 240 L250 240 L270 262 L30 262Z" fill="${d}"/>`:`<path d="M44 240 C40 262 120 290 220 272 C250 266 256 246 240 240Z" fill="${shade(front,-18)}" stroke="${d}" stroke-width="2"/>`}
+      <circle cx="150" cy="126" r="7" fill="${d}"/>
+      <text x="${kind==="trucker"?114:148}" y="206" text-anchor="middle" font-family="${kind==="trucker"?"Playfair Display":"Anton"}" font-style="${kind==="trucker"?"italic":"normal"}" font-weight="800" font-size="${kind==="trucker"?24:32}" fill="${txtc}">${kind==="trucker"?"Mil e Um":"1001."}</text>`;break;}
+    case "wallet":
+      g=`<rect x="56" y="110" width="188" height="200" rx="14" fill="${c}" stroke="${d}" stroke-width="2" transform="rotate(-6 150 210)"/>
+      <rect x="68" y="122" width="164" height="176" rx="9" fill="none" stroke="${l}" stroke-width="2" stroke-dasharray="6 5" transform="rotate(-6 150 210)"/>
+      <path d="M62 186 L240 168" stroke="${d}" stroke-width="3"/>
+      <text x="150" y="246" text-anchor="middle" font-family="Anton" font-size="30" fill="${d}" opacity=".9" transform="rotate(-6 150 246)">1001.</text>`;break;
+    case "cardholder":
+      g=`<rect x="80" y="150" width="140" height="110" rx="12" fill="${shade(c,30)}" transform="rotate(8 150 205)"/>
+      <rect x="70" y="130" width="160" height="120" rx="12" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <rect x="80" y="140" width="140" height="100" rx="8" fill="none" stroke="${l}" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M70 170 L230 170" stroke="${d}" stroke-width="3"/><rect x="96" y="112" width="108" height="40" rx="6" fill="#e9dcc4"/>
+      <text x="150" y="220" text-anchor="middle" font-family="Anton" font-size="24" fill="${d}">1001.</text>`;break;
+    case "shoulder": case "pochete": {
+      const w=kind==="pochete"?200:160,h=kind==="pochete"?110:150,x=150-w/2,y=kind==="pochete"?190:170;
+      g=`<path d="M${x+14} ${y+10} C ${x-20} 40, ${x+w+20} 40, ${x+w-14} ${y+10}" fill="none" stroke="${d}" stroke-width="10" stroke-linecap="round"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${kind==="pochete"?50:20}" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <path d="M${x+18} ${y+34} L${x+w-18} ${y+34}" stroke="${d}" stroke-width="3"/><rect x="${x+w-46}" y="${y+28}" width="14" height="10" rx="2" fill="url(#gd)"/>
+      <rect x="${150-38}" y="${y+h/2+4}" width="76" height="26" rx="5" fill="${d}"/><text x="150" y="${y+h/2+23}" text-anchor="middle" font-family="Anton" font-size="16" fill="url(#gd)">1001.</text>`;break;}
+    case "backpack":
+      g=`<path d="M110 110 C110 70 190 70 190 110" fill="none" stroke="${d}" stroke-width="10"/>
+      <rect x="70" y="100" width="160" height="230" rx="40" fill="${c}" stroke="${d}" stroke-width="2"/>
+      <rect x="96" y="214" width="108" height="92" rx="18" fill="${shade(c,-12)}" stroke="${d}" stroke-width="2"/>
+      <path d="M96 236 L204 236" stroke="${d}" stroke-width="3"/><path d="M90 150 C120 136 180 136 210 150" fill="none" stroke="${d}" stroke-width="3"/>
+      <text x="150" y="280" text-anchor="middle" font-family="Anton" font-size="22" fill="${inkOn(c)}">1001.</text>`;break;
+    case "perfume":
+      g=`<rect x="128" y="64" width="44" height="40" rx="5" fill="url(#gd)"/><rect x="138" y="100" width="24" height="18" fill="#b89548"/>
+      <rect x="78" y="116" width="144" height="210" rx="24" fill="${c}" opacity=".92"/>
+      <rect x="78" y="116" width="144" height="210" rx="24" fill="url(#gl)"/>
+      <rect x="96" y="176" width="108" height="96" rx="6" fill="#f6eedd"/>
+      <text x="150" y="214" text-anchor="middle" font-family="Anton" font-size="30" fill="#16191b">1001.</text>
+      <text x="150" y="236" text-anchor="middle" font-family="Inter" font-weight="800" font-size="9" letter-spacing="3" fill="#8a6a22">${colorName==="Âmbar"?"GOLDEN":"ORIGINS"}</text>
+      <text x="150" y="254" text-anchor="middle" font-family="Inter" font-size="7" letter-spacing="2" fill="#16191b99">EAU DE PARFUM · 100 ML</text>`;break;
+  }
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração"><defs>${GOLD}<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>${shadow}${g}</svg>`;
+}
+
+/* ============ ESTADO ============ */
+const LS_P="mileum_v5_products",LS_C="mileum_v5_cart",LS_S="mileum_v5_settings";
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Sem espaço para salvar. Use uma foto menor.")}};
+function normalize(p){
+  p.sizes=p.sizes||[...sizesOf(p.cat)];if(p.active===undefined)p.active=true;if(p.wholesale===undefined)p.wholesale=Math.max(1,Math.round(p.price*0.6)-0.1);
+  p.models.forEach(m=>{m.imgs=m.imgs||[];if(!m.stock){m.stock={};p.sizes.forEach(z=>{if((p.out||[]).includes(z))m.stock[z]=false})}});delete p.out;return p}
+const DEF_S={colecao:"Golden Collection",
+  banners:[{img:"g04",pos:"50% 25%",kicker:"NOVIDADE NA LOJA",t1:"Golden",t2:"COLLECTION",text:"O dourado chegou para marcar presença. Estilo, qualidade e personalidade pra você fechar o ano no melhor estilo.",cta:"GARANTIR A MINHA",link:"#pecas"},
+           {img:"g11",pos:"50% 40%",kicker:"CATÁLOGO COMPLETO",t1:"Mil e Um",t2:"CLOTHING",text:"Roupas, calçados, bonés, carteiras, bolsas e perfumes. Monte a sacola e finalize no WhatsApp.",cta:"VER CATÁLOGO",link:"#catalogo"}],
+  oferta:{id:"c6",price:89.9,until:new Date(Date.now()+2*864e5).toISOString(),on:true},
+  atacado:{min:12,pass:"163683"}};
+let products=((sb?null:load(LS_P,null))||JSON.parse(JSON.stringify(SEED))).map(normalize);
+let settings=Object.assign(JSON.parse(JSON.stringify(DEF_S)),sb?{}:load(LS_S,{}));
+const live=()=>products.filter(p=>p.active!==false);
+function ofertaAtiva(){const o=settings.oferta;if(!o||!o.on||!o.id||!o.until||new Date(o.until)<=new Date())return null;const p=products.find(x=>x.id===o.id&&x.active!==false);return p&&o.price<p.price?{p,price:o.price,until:o.until}:null}
+const priceOf=p=>{const o=ofertaAtiva();return o&&o.p.id===p.id?o.price:p.price};
+/* ===== Banco de dados (Supabase). Sem url/key, funciona em modo demonstração no navegador. ===== */
+let admSession=null,isAdmin=false,remoteIds=new Set(),saveTimer=null,remoteReady=!sb;
+async function loadRemote(){
+  if(!sb)return;
+  try{
+    const {data:ps,error:e1}=await sb.from("products").select("id,data,position").order("position");
+    if(e1)throw e1;
+    if(ps&&ps.length){products=ps.map(r=>normalize(r.data));remoteIds=new Set(ps.map(r=>r.id))}
+    const {data:st,error:e2}=await sb.from("settings").select("key,value");
+    if(e2)throw e2;
+    (st||[]).forEach(r=>settings[r.key]=r.value);
+    remoteReady=true;render();startHero();route();
+  }catch(err){console.error(err);remoteReady=true;toast("Não foi possível carregar o catálogo. Verifique a conexão.")}
+}
+async function saveRemote(){
+  if(!sb||!isAdmin)return;
+  try{
+    const rows=products.map((p,i)=>({id:p.id,position:i,data:p,updated_at:new Date().toISOString()}));
+    const {error:e1}=await sb.from("products").upsert(rows);if(e1)throw e1;
+    const gone=[...remoteIds].filter(id=>!products.some(p=>p.id===id));
+    if(gone.length){const {error:e2}=await sb.from("products").delete().in("id",gone);if(e2)throw e2}
+    remoteIds=new Set(products.map(p=>p.id));
+    const srows=Object.entries(settings).map(([key,value])=>({key,value,public:key!=="atacado",updated_at:new Date().toISOString()}));
+    const {error:e3}=await sb.from("settings").upsert(srows);if(e3)throw e3;
+    $("#admSaved")&&($("#admSaved").textContent="Salvo no servidor às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}));
+  }catch(err){console.error(err);toast("Erro ao salvar no servidor: "+(err.message||"tente de novo"))}
+}
+const queueSave=()=>{if(!sb)return;clearTimeout(saveTimer);saveTimer=setTimeout(saveRemote,500)};
+async function checkAdmin(){
+  if(!sb)return;
+  const {data}=await sb.auth.getSession();admSession=data.session;isAdmin=false;
+  if(admSession){const {data:a}=await sb.from("admins").select("email").limit(1);isAdmin=!!(a&&a.length);
+    if(isAdmin){const {data:at}=await sb.from("settings").select("key,value").eq("key","atacado");if(at&&at[0])settings.atacado=at[0].value}}
+}
+async function uploadImage(blob){
+  const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const {error}=await sb.storage.from("fotos").upload(path,blob,{contentType:"image/jpeg",upsert:false});
+  if(error)throw error;
+  return sb.storage.from("fotos").getPublicUrl(path).data.publicUrl;
+}
+const priceHTML=p=>{const v=priceOf(p);return v<p.price?`<s class="old">${brl(p.price)}</s> ${brl(v)}`:brl(p.price)};
+let cart=load(LS_C,[]);
+let fHome="todas",fCat="todas",fMv="todas";
+const $=s=>document.querySelector(s);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const src=k=>IMG[k]||k;
+const zst=im=>{const o=im[1]||"50% 50%",z=im[2]||1;return `object-position:${o};${z>1?`transform:scale(${z});transform-origin:${o};`:""}`};
+const pic=(im,cls="",alt="")=>`<img class="${cls}" src="${src(im[0])}" style="${zst(im)}" alt="${esc(alt)}">`;
+const catNm=id=>(CATS.find(c=>c.id===id)||{nm:""}).nm;
+const isPhoto=(p,mi=0)=>!!(p.models[mi]&&p.models[mi].imgs&&p.models[mi].imgs.length);
+const artKind=p=>p.art||(CATS.find(c=>c.id===p.cat)||{}).art||"tee";
+/* mídia: foto real ou ilustração */
+function media(p,mi=0,ii=0,cls=""){
+  const m=p.models[mi]||p.models[0];
+  if(m.imgs&&m.imgs.length) return pic(m.imgs[ii]||m.imgs[0],cls,p.name);
+  return art(artKind(p),m.c);
+}
+function phClass(p){return isPhoto(p)?"":"il"}
+
+/* ============ COMPONENTES ============ */
+function badge(b){return b?`<span class="badge ${b==="GOLDEN"?"g":""}">${b}</span>`:""}
+function card(p){
+  const photo=isPhoto(p);
+  const a=media(p,0,0),b=photo?media(p,0,1,"b"):"";
+  return `<button class="card" data-open="${p.id}">
+    <div class="ph ${phClass(p)}">${badge(p.badge)}${a}${b}${photo?"":'<span class="ilnote">Imagem ilustrativa</span>'}<span class="quick">VER PEÇA</span></div>
+    <div class="row"><div><div class="nm">${esc(p.name)}</div><div class="md">${catNm(p.cat)} · ${p.models.length>1?p.models.length+" cores":p.models[0].c}</div>
+    <div class="dots">${p.models.map(x=>`<i style="background:${SW[x.c]||"#999"}"></i>`).join("")}</div></div>
+    <div class="pr">${priceHTML(p)}</div></div></button>`;
+}
+const byRank=list=>[...list].sort((a,b)=>(a.rank||99)-(b.rank||99));
+function chipsHTML(sel,group,list){
+  const used=CATS.filter(c=>list.some(p=>p.cat===c.id));
+  return [{id:"todas",nm:"Todas"},...used].map(c=>`<button class="chip ${sel===c.id?"on":""}" data-chip="${group}" data-v="${c.id}">${c.nm.toUpperCase()}</button>`).join("");
+}
+
+/* ============ RENDER ============ */
+let heroIdx=0,heroTimer=null;
+function linkOf(l){if(!l)return "#catalogo";if(l.startsWith("cat:"))return "#catalogo";if(l.startsWith("p:"))return "#catalogo";if(l==="wa:atacado")return "#";return l}
+function renderHero(){
+  const bs=settings.banners;const hero=$("#hero");
+  if(!bs.length){hero.style.display="none";return}hero.style.display="";
+  const b=bs[heroIdx%bs.length];
+  $("#heroImg").src=src(b.img);$("#heroImg").style.objectPosition=b.pos||"50% 30%";
+  $("#hK").textContent=b.kicker||"";$("#hT").textContent=b.t1||"";$("#hS").textContent=b.t2||"";$("#hX").textContent=b.text||"";
+  $("#hC2").style.display=(b.link==="#catalogo")?"none":"";const c=$("#hC");c.textContent=b.cta||"VER";c.href=linkOf(b.link);c.dataset.blink=b.link||"";
+  $("#hDots").innerHTML=bs.length>1?bs.map((_,i)=>`<button class="${i===heroIdx%bs.length?"on":""}" data-hero="${i}" aria-label="Banner ${i+1}"></button>`).join(""):"";
+  $("#drop").style.display=(heroIdx%bs.length===0)?"":"none";
+}
+function startHero(){clearInterval(heroTimer);if(settings.banners.length>1)heroTimer=setInterval(()=>{heroIdx=(heroIdx+1)%settings.banners.length;renderHero()},7000)}
+function renderOferta(){const o=ofertaAtiva(),el=$("#oferta");if(!o){el.style.display="none";return}el.style.display="";
+  $("#ofNm").textContent=o.p.name;$("#ofPr").innerHTML=`<s>${brl(o.p.price)}</s> ${brl(o.price)}`;el.dataset.open=o.p.id;tickOferta()}
+function tickOferta(){const o=ofertaAtiva();if(!o)return;const d=new Date(o.until)-new Date();const h=Math.floor(d/36e5),m=Math.floor(d/6e4)%60,s2=Math.floor(d/1e3)%60;$("#ofCd").textContent=`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s2).padStart(2,"0")}`}
+function render(){
+  renderHero();renderOferta();
+  const msgs=["NOVIDADE: GOLDEN COLLECTION","DROP 2 · SÁBADO 19/12","CALÇADOS, BONÉS, BOLSAS E PERFUMES NO CATÁLOGO","PEDIDOS SAINDO TODO DIA","SEJA REVENDEDOR 1001."];
+  $("#marq").innerHTML=[...msgs,...msgs].map(m=>`<span>${m}</span>`).join("");
+  document.querySelectorAll("[data-img]").forEach(i=>i.src=src(i.dataset.img));
+    // HOME: peças do drop
+  const golden=live().filter(p=>p.golden);
+  $("#chips").innerHTML=chipsHTML(fHome,"home",golden);
+  $("#grid").innerHTML=golden.filter(p=>fHome==="todas"||p.cat===fHome).map(card).join("");
+  // HOME: categorias
+  const coverImg={camisetas:"g04",bermudas:"g10",looks:"g03"};
+  $("#homeCats").innerHTML=CATS.filter(c=>live().some(p=>p.cat===c.id)).map(c=>{
+    const ps=live().filter(p=>p.cat===c.id),n=ps.length;
+    if(coverImg[c.id]) return `<button class="tile photo" data-gocat="${c.id}"><img src="${src(coverImg[c.id])}" style="object-position:50% 35%" alt=""><b>${c.nm}</b><small>${n} ${n>1?"peças":"peça"}</small></button>`;
+    const p=ps[0];return `<button class="tile" data-gocat="${c.id}"><div class="il">${art(artKind(p),p.models[0].c)}</div><b>${c.nm}</b><small>${n} ${n>1?"peças":"peça"}</small></button>`;
+  }).join("");
+  // HOME: rail mais vendidos
+  $("#homeBest").innerHTML=byRank(live()).slice(0,8).map(card).join("");
+  renderCatalog();renderMv();
+  const total=live().length;$("#catCount").textContent=total+" peças em "+new Set(live().map(p=>p.cat)).size+" categorias";
+  $("#lbTrack").innerHTML=Object.keys(IMG).map((k,i,a)=>`<div class="lb-item" data-lb="${k}"><img src="${IMG[k]}" alt="Lookbook Golden Collection ${i+1}"><span>${String(i+1).padStart(2,"0")}/${a.length}</span></div>`).join("");
+  $("#cartN").textContent=cart.reduce((a,i)=>a+i.q,0);
+  observe();
+}
+function renderCatalog(){
+  $("#catChips").innerHTML=chipsHTML(fCat,"cat",live());
+  const q=$("#q").value.trim().toLowerCase();
+  let list=live().filter(p=>(fCat==="todas"||p.cat===fCat)&&(!q||(p.name+" "+catNm(p.cat)).toLowerCase().includes(q)));
+  const s=$("#sort").value;
+  const fn={dest:(a,b)=>(b.golden||0)-(a.golden||0)||(a.rank-b.rank),mv:(a,b)=>a.rank-b.rank,low:(a,b)=>priceOf(a)-priceOf(b),high:(a,b)=>priceOf(b)-priceOf(a),az:(a,b)=>a.name.localeCompare(b.name)}[s];
+  list.sort(fn);
+  $("#count").textContent=list.length+(list.length===1?" peça":" peças");
+  $("#catGrid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">Nenhuma peça encontrada. Tente outra busca.</div>`;
+}
+function renderMv(){
+  $("#mvChips").innerHTML=chipsHTML(fMv,"mv",live());
+  const list=byRank(live().filter(p=>fMv==="todas"||p.cat===fMv));
+  const top=list.slice(0,3),rest=list.slice(3,13);
+  const pod=(p,i)=>`<button class="pod ${i===0?"first":""}" data-open="${p.id}">${i===0?'<span class="crown">O MAIS PEDIDO</span>':""}
+    <div class="ph ${phClass(p)}"><span class="rk">${i+1}</span>${badge(p.badge).replace('class="badge','style="left:auto;right:12px" class="badge')}${media(p)}${isPhoto(p)?"":'<span class="ilnote">Imagem ilustrativa</span>'}</div>
+    <div class="meta"><div><b>${esc(p.name)}</b><small>${catNm(p.cat)}</small></div><span class="pr">${priceHTML(p)}</span></div></button>`;
+  const order=top.length===3?[top[1],top[0],top[2]]:top;
+  $("#podium").innerHTML=order.map(p=>pod(p,top.indexOf(p))).join("");
+  $("#rankList").innerHTML=rest.map((p,i)=>`<button class="rrow" data-open="${p.id}"><span class="n">${i+4}</span>
+    <div class="th ${phClass(p)}">${media(p)}</div>
+    <div><b>${esc(p.name)}</b><small>${catNm(p.cat)}</small></div><span class="pr">${priceHTML(p)}</span></button>`).join("")||"";
+}
+function observe(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.1});
+  document.querySelectorAll(".view.on .rv:not(.on), #revenda .rv:not(.on)").forEach(el=>io.observe(el));
+}
+
+/* ============ ABAS (rotas por #) ============ */
+const ROUTES={"":"home","#novidades":"home","#catalogo":"catalogo","#mais-vendidos":"mais"};
+function route(){
+  const h=location.hash;
+  if(h.startsWith("#admin")){admRoute();return}
+  $("#admin").classList.remove("open");document.body.style.overflow="";
+  const v=ROUTES[h]||"home";
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+  document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("on",t.dataset.tab===v));
+  if(ROUTES[h]!==undefined){scrollTo({top:0})}
+  else{const el=document.querySelector(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),30)}
+  observe();
+}
+addEventListener("hashchange",route);
+
+/* Contagem regressiva do Drop 2 */
+function tick(){
+  const d=new Date(STORE.drop2)-new Date();
+  if(d<=0){$("#cd").innerHTML=`<span style="font-size:18px">NO AR AGORA ⚡</span>`;return}
+  const dd=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+  const u=(v,l)=>`<div>${String(v).padStart(2,"0")}<small>${l}</small></div>`;
+  $("#cd").innerHTML=(dd?u(dd,"DIAS"):"")+u(h,"HORAS")+u(m,"MIN")+u(s,"SEG");
+}
+
+/* ============ MODAL ============ */
+let cur=null,curM=0,curI=0,curS=null;
+function openProduct(id){cur=live().find(p=>p.id===id);if(!cur)return;curM=0;curI=0;curS=null;
+  $("#pmCrumb").textContent=(cur.golden?"GOLDEN COLLECTION":"CATÁLOGO")+" / "+catNm(cur.cat).toUpperCase();
+  $("#pmName").textContent=cur.name;$("#pmPrice").innerHTML=priceHTML(cur);
+  $("#pmInst").textContent="ou 3x de "+brl(priceOf(cur)/3)+" · combine no WhatsApp";
+  $("#pmDesc").textContent=cur.desc||"";
+  const sz=cur.sizes;if(sz.length===1&&cur.models[0].stock[sz[0]]!==false)curS=sz[0];
+  drawModal();$("#pm").classList.add("open");document.body.style.overflow="hidden"}
+function drawModal(){
+  const m=cur.models[curM],photo=isPhoto(cur,curM);
+  $("#pmMain").style.display=photo?"block":"none";$("#pmArt").style.display=photo?"none":"grid";
+  $(".gal").classList.toggle("il",!photo);
+  if(photo){const im=m.imgs[curI]||m.imgs[0];$("#pmMain").src=src(im[0]);$("#pmMain").setAttribute("style",zst(im));$("#pmMain").alt=cur.name;
+    $("#pmThumbs").innerHTML=m.imgs.map((x,i)=>`<button class="${i===curI?"on":""}" data-ti="${i}">${pic(x)}</button>`).join("")}
+  else{$("#pmArt").innerHTML=art(artKind(cur),m.c)+'<span class="ilnote">Imagem meramente ilustrativa</span>';$("#pmThumbs").innerHTML=""}
+  $("#pmColor").textContent="· "+m.c;
+  $("#pmModels").innerHTML=cur.models.map((x,i)=>`<button class="opt ${i===curM?"on":""}" data-mi="${i}"><i style="background:${SW[x.c]||"#999"}"></i>${x.c}</button>`).join("");
+  const sz=cur.sizes;if(curS&&m.stock[curS]===false)curS=null;
+  $("#pmSizeLbl").textContent=cur.cat==="calcados"?"NUMERAÇÃO":cur.cat==="perfumes"?"VOLUME":"TAMANHO";
+  $("#pmSizes").innerHTML=sz.map(s=>{const o=m.stock[s]===false;return `<button class="opt ${curS===s?"on":""}" data-s="${s}" ${o?"disabled":""}>${s}</button>`}).join("");
+  $("#pmAdd").disabled=!curS;$("#pmHint").textContent=curS?(sz.length>1?"Selecionado: "+curS+".":"Pronto pra sacola."):"Escolha um tamanho pra continuar.";
+}
+function closeProduct(){$("#pm").classList.remove("open");document.body.style.overflow=""}
+$("#pmThumbs").onclick=e=>{const b=e.target.closest("[data-ti]");if(b){curI=+b.dataset.ti;drawModal()}};
+$("#pmModels").onclick=e=>{const b=e.target.closest("[data-mi]");if(b){curM=+b.dataset.mi;curI=0;drawModal()}};
+$("#pmSizes").onclick=e=>{const b=e.target.closest("[data-s]");if(b&&!b.disabled){curS=b.dataset.s;drawModal()}};
+$("#pmClose").onclick=closeProduct;$("#pm").onclick=e=>{if(e.target.id==="pm")closeProduct()};
+$("#pmAdd").onclick=()=>{const k=cur.id+"|"+curM+"|"+curS;const ex=cart.find(i=>i.k===k);ex?ex.q++:cart.push({k,id:cur.id,m:curM,s:curS,q:1});
+  save(LS_C,cart);$("#cartN").textContent=cart.reduce((a,i)=>a+i.q,0);closeProduct();toast("Adicionado à sacola");openCart()};
+
+/* ============ SACOLA ============ */
+const rows=()=>cart.map(i=>({...i,p:products.find(p=>p.id===i.id)})).filter(i=>i.p&&i.p.active!==false&&i.p.models[i.m]);
+function drawCart(){const r=rows();
+  $("#items").innerHTML=r.length?r.map(i=>{const m=i.p.models[i.m];return `<div class="ci"><div class="th ${isPhoto(i.p,i.m)?"":"il"}" style="width:66px;height:86px;border-radius:10px;overflow:hidden;position:relative">${isPhoto(i.p,i.m)?pic(m.imgs[0]):art(artKind(i.p),m.c)}</div>
+    <div><b>${esc(i.p.name)}</b><small>${m.c} · ${i.s} · ${brl(priceOf(i.p))}</small>
+    <div class="qty"><button data-k="${i.k}" data-d="-1">−</button><span>${i.q}</span><button data-k="${i.k}" data-d="1">+</button></div></div>
+    <b>${brl(priceOf(i.p)*i.q)}</b></div>`}).join(""):`<div class="empty">Sua sacola está vazia.<br>Escolha suas peças no catálogo.</div>`;
+  $("#tot").textContent=brl(r.reduce((a,i)=>a+priceOf(i.p)*i.q,0));$("#checkout").disabled=!r.length}
+function openCart(){drawCart();$("#drawer").classList.add("open");$("#scrim").classList.add("open")}
+function closeCart(){$("#drawer").classList.remove("open");$("#scrim").classList.remove("open")}
+$("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;$("#scrim").onclick=closeCart;
+$("#items").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const it=cart.find(i=>i.k===b.dataset.k);it.q+=+b.dataset.d;if(it.q<1)cart=cart.filter(i=>i!==it);save(LS_C,cart);$("#cartN").textContent=cart.reduce((a,i)=>a+i.q,0);drawCart()};
+$("#checkout").onclick=()=>{const r=rows();const total=r.reduce((a,i)=>a+priceOf(i.p)*i.q,0);
+  const msg=`Olá, Mil e Um! Quero fazer este pedido pelo catálogo:\n\n${r.map(i=>`• ${i.q}x ${i.p.name} — ${i.p.models[i.m].c} — ${i.s} — ${brl(priceOf(i.p)*i.q)}`).join("\n")}\n\n*Total: ${brl(total)}*`;
+  window.open(`https://wa.me/${STORE.waVarejo}?text=${encodeURIComponent(msg)}`,"_blank")};
+
+/* ============ EVENTOS ============ */
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){e.preventDefault();openProduct(o.dataset.open);return}
+  const ch=e.target.closest("[data-chip]");if(ch){const g=ch.dataset.chip,v=ch.dataset.v;
+    if(g==="home"){fHome=v;$("#chips").innerHTML=chipsHTML(fHome,"home",live().filter(p=>p.golden));$("#grid").innerHTML=live().filter(p=>p.golden&&(v==="todas"||p.cat===v)).map(card).join("")}
+    if(g==="cat"){fCat=v;renderCatalog()} if(g==="mv"){fMv=v;renderMv()} return}
+  const hd=e.target.closest("[data-hero]");if(hd){heroIdx=+hd.dataset.hero;renderHero();startHero();return}
+  const bl=e.target.closest("[data-blink]");if(bl){const l=bl.dataset.blink;
+    if(l.startsWith("cat:")){e.preventDefault();fCat=l.slice(4);renderCatalog();location.hash="#catalogo";return}
+    if(l.startsWith("p:")){e.preventDefault();openProduct(l.slice(2));return}
+    if(l==="wa:atacado"){e.preventDefault();window.open(`https://wa.me/${STORE.waAtacado}?text=${encodeURIComponent("Olá! Quero ser revendedor Mil e Um (1001.). Pode me passar as condições do atacado?")}`,"_blank");return}}
+  const gc=e.target.closest("[data-gocat]");if(gc){fCat=gc.dataset.gocat;renderCatalog();location.hash="#catalogo";return}
+  const l=e.target.closest("[data-lb]");if(l){$("#lbImg").src=IMG[l.dataset.lb];$("#lightbox").classList.add("open");return}
+  const w=e.target.closest("[data-wa]");if(w){e.preventDefault();const at=w.dataset.wa==="atacado";
+    const msg=at?"Olá! Quero ser revendedor Mil e Um (1001.). Pode me passar as condições do atacado?":"Olá, Mil e Um! Vi o catálogo e quero tirar uma dúvida.";
+    window.open(`https://wa.me/${at?STORE.waAtacado:STORE.waVarejo}?text=${encodeURIComponent(msg)}`,"_blank")}
+});
+$("#q").oninput=renderCatalog;$("#sort").onchange=renderCatalog;
+$("#lightbox").onclick=()=>$("#lightbox").classList.remove("open");
+$("#lbPrev").onclick=()=>$("#lbTrack").scrollBy({left:-360,behavior:"smooth"});
+$("#lbNext").onclick=()=>$("#lbTrack").scrollBy({left:360,behavior:"smooth"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeProduct();closeCart();$("#lightbox").classList.remove("open")}});
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2200)}
+
+/* ============ PAINEL ADMIN ============ */
+const LS_AUTH="mileum_v5_auth";
+let admPage="dash",admId=null,admQ="";
+const ADM_NAV=[["dash","Dashboard","M3 11l9-8 9 8v10H3z"],["pecas","Peças","M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3c-1 2-2 3-4 3S9 5 8 3z"],["banners","Banners","M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5"],["vitrine","Vitrine e ranking","M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"],["oferta","Oferta relâmpago","M13 2L4 14h7l-1 8 9-12h-7z"],["atacado","Atacado","M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"]];
+const icon=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const LINKS=()=>[["#pecas","Peças da coleção (página inicial)"],["#catalogo","Catálogo completo"],["#mais-vendidos","Mais vendidos"],["wa:atacado","Seja revendedor (WhatsApp)"],...CATS.map(c=>["cat:"+c.id,"Categoria: "+c.nm]),...products.map(p=>["p:"+p.id,"Peça: "+p.name])];
+const thumb=(p,mi=0)=>`<div class="a-th ${isPhoto(p,mi)?"":"il"}">${isPhoto(p,mi)?pic(p.models[mi].imgs[0]):art(artKind(p),(p.models[mi]||p.models[0]).c)}</div>`;
+const stockInfo=p=>{let t=0,a=0;p.models.forEach(m=>p.sizes.forEach(s=>{t++;if(m.stock[s]!==false)a++}));return {t,a}};
+const hasOut=p=>{const x=stockInfo(p);return x.a<x.t};
+const persist=()=>{if(!sb){save(LS_P,products);save(LS_S,settings)}else queueSave();render();startHero()};
+const val=id=>document.getElementById(id).value;
+
+function admRoute(){
+  const parts=location.hash.slice(1).split("/");
+  $("#admin").classList.add("open");document.body.style.overflow="hidden";
+  if(sb?!isAdmin:!load(LS_AUTH,false)){$("#admLogin").style.display="grid";$("#admShell").style.display="none";$("#admDemo").style.display=sb?"none":"";$("#admReal").style.display=sb?"":"none";return}
+  $("#admLogin").style.display="none";$("#admShell").style.display="grid";
+  admPage=parts[1]||"dash";admId=parts[2]||null;
+  document.querySelectorAll("[data-adm]").forEach(a=>a.classList.toggle("on",a.dataset.adm===(admPage==="peca"?"pecas":admPage)));
+  const f={dash:pDash,pecas:pPecas,peca:pPeca,banners:pBanners,vitrine:pVitrine,oferta:pOferta,atacado:pAtacado}[admPage]||pDash;
+  $("#admMain").innerHTML=`<div class="adm-mtop"><span class="mk">1001.</span><button class="a-sm" data-act="menu">Menu</button></div>`+f();$("#admMain").scrollTop=0;$("#admSide").classList.remove("open");
+}
+const head=(t,sub,right="")=>`<div class="a-head"><div><h1>${t}</h1><p>${sub}</p>${sb?'<small class="a-mut" id="admSaved">Alterações salvas automaticamente no servidor</small>':""}</div>${right}</div>`;
+
+function pDash(){
+  const n=products.length,on=products.filter(p=>p.active!==false).length,off=n-on,out=products.filter(hasOut).length;
+  const o=ofertaAtiva();
+  return head("Dashboard","Visão geral do catálogo.")+`
+  <div class="a-stats">
+    <a class="a-stat" href="#admin/pecas"><small>Peças cadastradas</small><b>${n}</b></a>
+    <a class="a-stat" href="#admin/pecas"><small>Ativas no site</small><b>${on}</b></a>
+    <a class="a-stat" href="#admin/pecas"><small>Ocultas</small><b>${off}</b></a>
+    <a class="a-stat warn" href="#admin/pecas"><small>Com algo esgotado</small><b>${out}</b></a>
+  </div>
+  <div class="a-two">
+    <div class="a-card"><div class="a-card-h"><h2>Últimas peças cadastradas</h2><a href="#admin/pecas" class="a-link">Ver todas</a></div>
+      <table class="a-tbl"><tr><th>Peça</th><th>Categoria</th><th>Status</th></tr>${products.slice(0,6).map(p=>`<tr><td><a href="#admin/peca/${p.id}">${esc(p.name)}</a></td><td>${catNm(p.cat)}</td><td>${p.active!==false?'<span class="a-pill ok">Ativa</span>':'<span class="a-pill">Oculta</span>'}</td></tr>`).join("")}</table></div>
+    <div class="a-card"><div class="a-card-h"><h2>No ar agora</h2></div>
+      <ul class="a-list">
+        <li><span>Banners na página inicial</span><b>${settings.banners.length}</b></li>
+        <li><span>Peças na coleção do momento</span><b>${products.filter(p=>p.golden&&p.active!==false).length}</b></li>
+        <li><span>Oferta relâmpago</span><b>${o?esc(o.p.name):"Desligada"}</b></li>
+        <li><span>Pedido mínimo no atacado</span><b>${settings.atacado.min} peças</b></li>
+      </ul></div>
+  </div>`;
+}
+
+function pPecas(){
+  const q=admQ.toLowerCase();
+  const list=products.filter(p=>!q||(p.name+" "+catNm(p.cat)).toLowerCase().includes(q));
+  return head("Peças",`${products.length} peça(s) cadastrada(s)`,`<button class="a-btn" data-act="nova">+ Nova peça</button>`)+`
+  <input class="a-in a-search" id="admQ" placeholder="Buscar peça ou categoria" value="${esc(admQ)}">
+  <div class="a-card a-scroll"><table class="a-tbl">
+    <tr><th></th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Tamanhos</th><th>Estampas</th><th>Em estoque</th><th>Fotos</th><th>Ativa</th><th></th></tr>
+    ${list.map(p=>{const s=stockInfo(p),f=p.models.reduce((a,m)=>a+(m.imgs?m.imgs.length:0),0);return `<tr>
+      <td>${thumb(p)}</td><td class="nmc"><a href="#admin/peca/${p.id}"><b>${esc(p.name)}</b></a>${p.golden?'<br><small class="a-gold">Coleção do momento</small>':""}</td>
+      <td>${catNm(p.cat)}</td><td>${brl(p.price)}</td><td class="c">${p.sizes.length}</td><td class="c">${p.models.length}</td>
+      <td class="c ${s.a<s.t?"a-warn":""}">${s.a}/${s.t}</td><td class="c">${f||'<small class="a-mut">ilustr.</small>'}</td>
+      <td><button class="a-sw ${p.active!==false?"on":""}" data-act="toggle" data-id="${p.id}" aria-label="Mostrar ou esconder"></button></td>
+      <td class="r"><a class="a-sm" href="#admin/peca/${p.id}">Editar</a> <button class="a-sm danger" data-act="del" data-id="${p.id}">Excluir</button></td></tr>`}).join("")}
+  </table></div>`;
+}
+
+function pPeca(){
+  const p=products.find(x=>x.id===admId);if(!p)return head("Peça não encontrada","")+'<a class="a-link" href="#admin/pecas">Voltar para Peças</a>';
+  return head(esc(p.name),`<a href="#admin/pecas" class="a-link">Peças</a> › Editar peça`,`<a class="a-btn ghost" href="#catalogo" data-act="verloja">Ver no site</a>`)+`
+  <div class="a-card"><div class="a-card-h"><h2>Dados da peça</h2></div>
+    <div class="a-form">
+      <label class="full">Nome<input class="a-in" id="eName" value="${esc(p.name)}"></label>
+      <label>Categoria<select class="a-in" id="eCat">${CATS.map(c=>`<option value="${c.id}" ${c.id===p.cat?"selected":""}>${c.nm}</option>`).join("")}</select></label>
+      <label>Etiqueta no site<select class="a-in" id="eBadge">${["","NOVO","GOLDEN","ÚLTIMAS UNIDADES","MAIS VENDIDO"].map(b=>`<option value="${b}" ${b===(p.badge||"")?"selected":""}>${b||"Nenhuma"}</option>`).join("")}</select></label>
+      <label>Preço (R$)<input class="a-in" id="ePrice" type="number" step="0.01" min="0" value="${p.price}"></label>
+      <label>Preço de atacado (R$)<input class="a-in" id="eWh" type="number" step="0.01" min="0" value="${p.wholesale??""}" placeholder="Vazio = fora do atacado"></label>
+      <label class="full">Tamanhos (separados por vírgula)<input class="a-in" id="eSizes" value="${esc(p.sizes.join(", "))}"></label>
+      <label class="full">Descrição<textarea class="a-in" id="eDesc" rows="3">${esc(p.desc||"")}</textarea></label>
+      <label class="chk full"><input type="checkbox" id="eGolden" ${p.golden?"checked":""}> Faz parte da coleção do momento (${esc(settings.colecao)})</label>
+      <label class="chk full"><input type="checkbox" id="eActive" ${p.active!==false?"checked":""}> Ativa: aparece no site</label>
+      <div class="full"><button class="a-btn" data-act="salvar" data-id="${p.id}">Salvar</button></div>
+    </div></div>
+
+  <div class="a-card"><div class="a-card-h"><h2>Estampas e cores</h2></div>
+    <div class="a-row"><input class="a-in" id="eNewModel" placeholder="Ex.: Preto, Vermelho, Modelo 1"><button class="a-btn ghost" data-act="addmodel" data-id="${p.id}">+ Adicionar estampa</button></div>
+    ${p.models.map((m,mi)=>`<div class="a-model">
+      <div class="a-model-h"><input class="a-in a-mname" data-act="rename" data-id="${p.id}" data-mi="${mi}" value="${esc(m.c)}"><button class="a-sm danger" data-act="delmodel" data-id="${p.id}" data-mi="${mi}">Remover estampa</button></div>
+      <div class="a-photos">${(m.imgs||[]).map((im,ii)=>`<div class="a-ph">${pic(im)}<div class="a-ph-act">
+        <button data-act="mv" data-d="-1" data-id="${p.id}" data-mi="${mi}" data-ii="${ii}" aria-label="Mover para a esquerda">←</button>
+        <button data-act="mv" data-d="1" data-id="${p.id}" data-mi="${mi}" data-ii="${ii}" aria-label="Mover para a direita">→</button>
+        <button data-act="delph" data-id="${p.id}" data-mi="${mi}" data-ii="${ii}" aria-label="Apagar foto">✕</button></div>${ii===0?'<span class="a-cover">Capa</span>':""}</div>`).join("")}
+        ${(m.imgs||[]).length?"":`<div class="a-ph il">${art(artKind(p),m.c)}<span class="a-cover">Ilustração</span></div>`}
+      </div>
+      <label class="a-drop" data-drop="${p.id}|${mi}"><input type="file" accept="image/*" multiple data-up="${p.id}|${mi}" hidden><b>Clique para enviar</b> ou arraste as fotos aqui<small>JPG ou PNG, do celular ou do computador. A primeira foto vira a capa.</small></label>
+    </div>`).join("")}
+  </div>
+
+  <div class="a-card"><div class="a-card-h"><h2>Estoque por estampa e tamanho</h2><small class="a-mut">Clique para marcar como esgotado. No site, o tamanho esgotado fica riscado.</small></div>
+    <div class="a-scroll"><table class="a-tbl a-grid"><tr><th>Estampa</th>${p.sizes.map(s=>`<th class="c">${esc(s)}</th>`).join("")}</tr>
+    ${p.models.map((m,mi)=>`<tr><td><div class="a-flex">${thumb(p,mi)}${esc(m.c)}</div></td>${p.sizes.map(s=>`<td class="c"><button class="a-stock ${m.stock[s]===false?"":"on"}" data-act="stock" data-id="${p.id}" data-mi="${mi}" data-s="${esc(s)}" title="${m.stock[s]===false?"Esgotado":"Disponível"}">${m.stock[s]===false?"—":"✓"}</button></td>`).join("")}</tr>`).join("")}
+    </table></div></div>`;
+}
+
+function pBanners(){
+  const L=LINKS();
+  return head("Banners","As imagens grandes do topo da página inicial. Com mais de um, eles se revezam sozinhos.",`<button class="a-btn" data-act="newbanner">+ Novo banner</button>`)+
+  settings.banners.map((b,i)=>`<div class="a-card a-banner">
+    <div class="a-bprev"><img src="${src(b.img)}" style="object-position:${b.pos||"50% 30%"}" alt=""><span>${i+1}º</span></div>
+    <div class="a-form">
+      <label>Linha pequena<input class="a-in" id="bK${i}" value="${esc(b.kicker||"")}"></label>
+      <label>Ao tocar no botão, abre<select class="a-in" id="bL${i}">${L.map(([v,t])=>`<option value="${v}" ${v===b.link?"selected":""}>${esc(t)}</option>`).join("")}</select></label>
+      <label>Título<input class="a-in" id="bT${i}" value="${esc(b.t1||"")}"></label>
+      <label>Subtítulo<input class="a-in" id="bS${i}" value="${esc(b.t2||"")}"></label>
+      <label class="full">Texto<textarea class="a-in" id="bX${i}" rows="2">${esc(b.text||"")}</textarea></label>
+      <label>Texto do botão<input class="a-in" id="bC${i}" value="${esc(b.cta||"")}"></label>
+      <label>Foto do banner<input class="a-in" type="file" accept="image/*" data-bimg="${i}"></label>
+      <div class="full a-row">
+        <button class="a-btn" data-act="savebanner" data-i="${i}">Salvar</button>
+        <button class="a-sm" data-act="bmv" data-d="-1" data-i="${i}">Subir</button><button class="a-sm" data-act="bmv" data-d="1" data-i="${i}">Descer</button>
+        <button class="a-sm danger" data-act="delbanner" data-i="${i}">Remover</button>
+      </div>
+    </div></div>`).join("")+(settings.banners.length?"":`<div class="a-card a-empty">Nenhum banner. O topo do site fica sem imagem até você criar um.</div>`);
+}
+
+function pVitrine(){
+  const live=byRank(products.filter(p=>p.active!==false));
+  return head("Vitrine e ranking","O que aparece em destaque na página inicial e a ordem da aba Mais vendidos.")+`
+  <div class="a-two">
+    <div class="a-card"><div class="a-card-h"><h2>Mais vendidos</h2><small class="a-mut">As 8 primeiras aparecem na página inicial; as 3 primeiras ficam no pódio.</small></div>
+      <ol class="a-rank">${live.map((p,i)=>`<li class="${i<3?"top":""}"><span class="n">${i+1}</span>${thumb(p)}<span class="nm">${esc(p.name)}<small>${catNm(p.cat)}</small></span>
+        <span class="a-row"><button class="a-sm" data-act="rk" data-d="-1" data-id="${p.id}" aria-label="Subir">↑</button><button class="a-sm" data-act="rk" data-d="1" data-id="${p.id}" aria-label="Descer">↓</button></span></li>`).join("")}</ol></div>
+    <div class="a-card"><div class="a-card-h"><h2>Coleção do momento</h2></div>
+      <label class="a-lbl">Nome da coleção<input class="a-in" id="vCol" value="${esc(settings.colecao)}"></label>
+      <button class="a-btn" data-act="savecol" style="margin:8px 0 16px">Salvar nome</button>
+      <p class="a-mut" style="margin-bottom:8px">Marque as peças que aparecem em "As peças do drop":</p>
+      <div class="a-checks">${products.filter(p=>p.active!==false).map(p=>`<label class="chk"><input type="checkbox" data-act="golden" data-id="${p.id}" ${p.golden?"checked":""}> ${esc(p.name)}</label>`).join("")}</div>
+    </div>
+  </div>`;
+}
+
+function pOferta(){
+  const o=settings.oferta,a=ofertaAtiva(),exp=o.until&&new Date(o.until)<new Date();
+  const status=a?`<span class="a-pill ok">No ar</span> até ${new Date(o.until).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}`:o.on&&exp?'<span class="a-pill">Encerrada</span> o prazo já passou':'<span class="a-pill">Desligada</span>';
+  return head("Oferta relâmpago","Uma peça com preço especial e contagem regressiva no site. Uma por vez.")+`
+  <div class="a-card"><div class="a-card-h"><h2>Oferta</h2><div>${status}</div></div>
+    <div class="a-form">
+      <label class="full">Peça<select class="a-in" id="oId"><option value="">Escolha a peça</option>${products.filter(p=>p.active!==false).map(p=>`<option value="${p.id}" ${p.id===o.id?"selected":""}>${esc(p.name)} (${brl(p.price)})</option>`).join("")}</select></label>
+      <label>Preço especial (R$)<input class="a-in" id="oPrice" type="number" step="0.01" min="0" value="${o.price||""}"></label>
+      <label>Termina em<input class="a-in" id="oUntil" type="datetime-local" value="${o.until?o.until.slice(0,16):""}"></label>
+      <label class="chk full"><input type="checkbox" id="oOn" ${o.on?"checked":""}> Ligada</label>
+      <div class="full"><button class="a-btn" data-act="saveoferta">Salvar oferta</button></div>
+    </div></div>`;
+}
+
+function pAtacado(){
+  const a=settings.atacado,inW=products.filter(p=>p.wholesale>0).length;
+  return head("Atacado","Senha, pedido mínimo e preços para revendedores.")+`
+  <div class="a-two">
+    <div class="a-card"><div class="a-card-h"><h2>Senha de acesso</h2></div>
+      <div class="a-pass">${a.pass.slice(0,3)} ${a.pass.slice(3)}</div>
+      <p class="a-mut">Envie para o revendedor aprovado. Troque quando quiser cortar o acesso de quem já tem.</p>
+      <div class="a-row" style="margin-top:12px"><button class="a-btn ghost" data-act="copypass">Copiar mensagem</button><button class="a-sm" data-act="newpass">Trocar agora</button></div></div>
+    <div class="a-card"><div class="a-card-h"><h2>Pedido mínimo</h2></div>
+      <label class="a-lbl">Mínimo de peças por pedido (pode misturar modelos e tamanhos)<input class="a-in" id="aMin" type="number" min="1" value="${a.min}"></label>
+      <button class="a-btn" data-act="savemin" style="margin-top:10px">Salvar</button></div>
+  </div>
+  <div class="a-card"><div class="a-card-h"><h2>Preços de atacado</h2><small class="a-mut">${inW} de ${products.length} peças no atacado. Peça com o campo vazio não entra.</small></div>
+    <table class="a-tbl">${CATS.filter(c=>products.some(p=>p.cat===c.id)).map(c=>`<tr class="a-sub"><td colspan="3">${c.nm}</td></tr>`+products.filter(p=>p.cat===c.id).map(p=>`<tr><td>${esc(p.name)}${p.active===false?' <span class="a-pill">Oculta</span>':""}</td><td class="a-mut">Varejo ${brl(p.price)}</td><td class="r"><input class="a-in a-wh" type="number" step="0.01" min="0" data-wh="${p.id}" value="${p.wholesale??""}" placeholder="R$"></td></tr>`).join("")).join("")}</table>
+    <button class="a-btn" data-act="savewh" style="margin-top:14px">Salvar preços</button></div>`;
+}
+
+/* ---- ações ---- */
+function upFiles(files,cb){[...files].forEach(f=>{if(!f.type.startsWith("image/"))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  if(!sb){cb(c.toDataURL("image/jpeg",.8));return}
+  toast("Enviando foto...");c.toBlob(async bl=>{try{cb(await uploadImage(bl))}catch(err){console.error(err);toast("Não foi possível enviar a foto: "+(err.message||""))}},"image/jpeg",.82)};
+  im.onerror=()=>toast("Formato de foto não suportado. Use JPG ou PNG.");im.src=r.result};r.readAsDataURL(f)})}
+function addPhotos(key,files){const [id,mi]=key.split("|");const p=products.find(x=>x.id===id);upFiles(files,d=>{const m=p.models[+mi];m.imgs=m.imgs||[];m.imgs.push([d,"50% 50%"]);persist();admRoute();toast("Foto adicionada")})}
+$("#admin").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.up){addPhotos(t.dataset.up,t.files);return}
+  if(t.dataset.bimg!==undefined){const i=+t.dataset.bimg;upFiles(t.files,d=>{settings.banners[i].img=d;settings.banners[i].pos="50% 50%";persist();admRoute();toast("Foto do banner trocada")});return}
+  if(t.dataset.act==="golden"){const p=products.find(x=>x.id===t.dataset.id);p.golden=t.checked?1:0;persist();toast(t.checked?"Adicionada à coleção":"Retirada da coleção");return}
+  if(t.dataset.act==="rename"){const p=products.find(x=>x.id===t.dataset.id);const m=p.models[+t.dataset.mi];m.c=t.value.trim()||m.c;persist();admRoute();toast("Nome da estampa salvo")}
+});
+$("#admin").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="lPass"||e.target.id==="lEmail")){e.preventDefault();$("[data-act=login]").click()}});
+$("#admin").addEventListener("input",e=>{if(e.target.id==="admQ"){admQ=e.target.value;const pos=e.target.selectionStart;admRoute();const q=$("#admQ");q.focus();q.setSelectionRange(pos,pos)}});
+$("#admin").addEventListener("dragover",e=>{const d=e.target.closest("[data-drop]");if(d){e.preventDefault();d.classList.add("over")}});
+$("#admin").addEventListener("dragleave",e=>{const d=e.target.closest("[data-drop]");if(d)d.classList.remove("over")});
+$("#admin").addEventListener("drop",e=>{const d=e.target.closest("[data-drop]");if(d){e.preventDefault();addPhotos(d.dataset.drop,e.dataTransfer.files)}});
+$("#admin").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.tagName==="INPUT")return;
+  const act=b.dataset.act,p=b.dataset.id?products.find(x=>x.id===b.dataset.id):null,mi=+b.dataset.mi,ii=+b.dataset.ii,i=+b.dataset.i;
+  const go=()=>{persist();admRoute()};
+  switch(act){
+    case "login":if(!sb){save(LS_AUTH,true);admRoute();break}
+      (async()=>{const em=val("lEmail").trim(),pw=$("#lPass").value;$("#lErr").textContent="";
+        if(!em||!pw){$("#lErr").textContent="Preencha e-mail e senha.";return}
+        b.disabled=true;b.textContent="Entrando...";
+        const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+        if(!error)await checkAdmin();
+        b.disabled=false;b.textContent="Entrar no painel";$("#lPass").value="";
+        if(error){$("#lErr").textContent="E-mail ou senha incorretos.";return}
+        if(!isAdmin){await sb.auth.signOut();$("#lErr").textContent="Este e-mail não tem permissão de administrador.";return}
+        admRoute()})();break;
+    case "logout":if(sb){sb.auth.signOut().then(()=>{isAdmin=false;admSession=null;admRoute()})}else{save(LS_AUTH,false);admRoute()}break;
+    case "menu":$("#admSide").classList.toggle("open");break;
+    case "nova":{const c=CATS[0];const np={id:"n"+Date.now(),name:"Nova peça",price:0,cat:c.id,badge:"",rank:99,golden:0,active:false,desc:"",sizes:[...sizesOf(c.id)],models:[{c:"Preto",imgs:[],stock:{}}]};products.unshift(np);persist();location.hash="#admin/peca/"+np.id;toast("Peça criada como oculta. Preencha e ative.");break}
+    case "toggle":p.active=p.active===false;go();toast(p.active?"Peça visível no site":"Peça escondida do site");break;
+    case "del":if(confirm(`Excluir "${p.name}"? Essa ação não pode ser desfeita.`)){products=products.filter(x=>x!==p);cart=cart.filter(c=>c.id!==p.id);save(LS_C,cart);go();toast("Peça excluída")}break;
+    case "salvar":{
+      const sz=val("eSizes").split(",").map(s=>s.trim()).filter(Boolean);
+      const oldCat=p.cat;
+      Object.assign(p,{name:val("eName").trim()||p.name,cat:val("eCat"),badge:val("eBadge"),price:+val("ePrice")||0,wholesale:val("eWh")===""?null:+val("eWh"),desc:val("eDesc").trim(),golden:$("#eGolden").checked?1:0,active:$("#eActive").checked,sizes:sz.length?sz:["Único"]});
+      if(p.cat!==oldCat)p.art=undefined;
+      go();toast("Peça salva");break}
+    case "addmodel":{const n=val("eNewModel").trim();if(!n){toast("Digite o nome da estampa");return}p.models.push({c:n,imgs:[],stock:{}});go();toast("Estampa adicionada");break}
+    case "delmodel":if(p.models.length<2){toast("A peça precisa de pelo menos uma estampa");return}if(confirm(`Remover a estampa "${p.models[mi].c}" e as fotos dela?`)){p.models.splice(mi,1);go()}break;
+    case "mv":{const a=p.models[mi].imgs,j=ii+(+b.dataset.d);if(j<0||j>=a.length)return;[a[ii],a[j]]=[a[j],a[ii]];go();break}
+    case "delph":if(confirm("Apagar esta foto?")){p.models[mi].imgs.splice(ii,1);go()}break;
+    case "stock":{const s=b.dataset.s,m=p.models[mi];m.stock[s]=m.stock[s]===false;go();break}
+    case "newbanner":settings.banners.push({img:"g04",pos:"50% 25%",kicker:"",t1:"Novo banner",t2:"",text:"",cta:"VER CATÁLOGO",link:"#catalogo"});go();break;
+    case "savebanner":Object.assign(settings.banners[i],{kicker:val("bK"+i),t1:val("bT"+i),t2:val("bS"+i),text:val("bX"+i),cta:val("bC"+i),link:val("bL"+i)});heroIdx=0;go();toast("Banner salvo");break;
+    case "bmv":{const a=settings.banners,j=i+(+b.dataset.d);if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];heroIdx=0;go();break}
+    case "delbanner":if(confirm("Remover este banner?")){settings.banners.splice(i,1);heroIdx=0;go()}break;
+    case "rk":{const live=byRank(products.filter(x=>x.active!==false));const k=live.indexOf(p),j=k+(+b.dataset.d);if(j<0||j>=live.length)return;[live[k],live[j]]=[live[j],live[k]];live.forEach((x,n)=>x.rank=n+1);go();break}
+    case "savecol":settings.colecao=val("vCol").trim()||settings.colecao;go();toast("Nome salvo");break;
+    case "saveoferta":{const id=val("oId"),pr=+val("oPrice"),u=val("oUntil"),on=$("#oOn").checked;
+      if(on&&(!id||!pr||!u)){toast("Escolha a peça, o preço e quando termina");return}
+      const pp=products.find(x=>x.id===id);if(on&&pp&&pr>=pp.price){toast("O preço especial precisa ser menor que o de varejo");return}
+      settings.oferta={id,price:pr,until:u?new Date(u).toISOString():"",on};go();toast(on?"Oferta no ar":"Oferta salva");break}
+    case "newpass":if(confirm("Trocar a senha? Quem tem a senha antiga perde o acesso.")){settings.atacado.pass=String(Math.floor(100000+Math.random()*900000));go();toast("Senha trocada")}break;
+    case "copypass":{const m=`Olá! Sua senha do catálogo de atacado da Mil e Um é ${settings.atacado.pass}. Pedido mínimo: ${settings.atacado.min} peças.`;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>toast("Mensagem copiada"),()=>prompt("Copie a mensagem:",m));break}
+    case "savemin":settings.atacado.min=Math.max(1,+val("aMin")||1);go();toast("Pedido mínimo salvo");break;
+    case "savewh":document.querySelectorAll("[data-wh]").forEach(inp=>{const q=products.find(x=>x.id===inp.dataset.wh);q.wholesale=inp.value===""?null:+inp.value});go();toast("Preços de atacado salvos");break;
+    case "reset":if(sb){toast("No modo publicado, o exemplo não pode ser restaurado por aqui.");break}if(confirm("Voltar todo o catálogo e as configurações ao exemplo? Suas edições serão perdidas.")){products=JSON.parse(JSON.stringify(SEED)).map(normalize);settings=JSON.parse(JSON.stringify(DEF_S));cart=[];save(LS_C,cart);go();toast("Exemplo restaurado")}break;
+  }
+});
+
+/* ============ INÍCIO ============ */
+$("#yr").textContent=new Date().getFullYear();
+render();tick();setInterval(()=>{tick();tickOferta();if(settings.oferta.on&&!ofertaAtiva()&&$("#oferta").style.display!=="none")render()},1000);startHero();route();
+if(sb){checkAdmin().then(()=>{if(location.hash.startsWith("#admin"))admRoute()});loadRemote();sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"){isAdmin=false}})}
+const hide=()=>$("#splash").classList.add("hide");
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(hide,700));setTimeout(hide,2600);
+
+
+</script>
+</body>
+</html>
