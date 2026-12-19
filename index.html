@@ -499,11 +499,26 @@ s.old,.pr s,.price s{color:var(--muted);font-family:Archivo,sans-serif;font-size
 .oferta .nm{font-weight:700;font-size:15px}
 .oferta .pv{font-family:Anton;font-size:28px}.oferta .pv s{color:#ffffffaa;font-size:.6em}
 .oferta .cd{font-family:Anton;font-size:30px;background:#00000030;padding:6px 12px;letter-spacing:.04em}
-.oferta .go{background:#fff;color:var(--red);font-weight:800;font-size:12px;letter-spacing:.1em;padding:12px 16px}
+.oferta .go{white-space:nowrap;background:#fff;color:var(--red);font-weight:800;font-size:12px;letter-spacing:.1em;padding:12px 16px}
 .hdots{display:flex;gap:8px;margin-top:6px}
 .hdots button{width:28px;height:4px;background:#ffffff40}
 .hdots button.on{background:var(--gold)}
 
+
+/* ajustes 18/12 */
+html{overflow-x:hidden}
+.podium>*{min-width:0}
+.podium{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:760px){.podium{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pod .meta{flex-wrap:wrap}.pod .meta .pr{font-size:20px}}
+.sec-h h2,.manifesto h2,.mv-head h1,.cat-head h1{line-height:1.02!important}
+.sec-h h2{margin-bottom:6px}
+.manifesto h2{margin-bottom:22px}
+.of-l{display:flex;align-items:center;gap:16px}
+.of-th{position:relative;width:76px;height:96px;flex:none;overflow:hidden;background:#fff;border:2px solid #fff}
+.of-th img{width:100%;height:100%;object-fit:cover;display:block}
+.of-th svg{position:absolute;inset:6%;width:88%;height:88%}
+.of-th.il{background:#e9e7e1}
+@media(max-width:760px){.of-th{width:62px;height:78px}}
 </style>
 </head>
 <body>
@@ -553,14 +568,14 @@ s.old,.pr s,.price s{color:var(--muted);font-family:Archivo,sans-serif;font-size
 </div>
 
 <div class="perks">
-  <a href="#" data-wa="varejo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><b>Compra pelo WhatsApp</b><small>Monte a sacola e finalize na conversa</small></span></a>
+  <a href="#" data-wa="varejo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg><span><b>Compra pelo WhatsApp</b><small>Monte a sacola e finalize na conversa</small></span></a>
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Pedidos saindo todo dia</b><small>Enviamos pra todo o Brasil</small></span></div>
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg><span><b>Edição Golden</b><small>Peças limitadas do drop</small></span></div>
   <a href="#revenda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg><span><b>Atacado pra revenda</b><small>Seja um revendedor 1001</small></span></a>
 </div>
 
 <div class="oferta" id="oferta" style="display:none"><div class="wrap">
-  <div><div class="t">Oferta relâmpago</div><div class="nm" id="ofNm"></div></div>
+  <div class="of-l"><div class="of-th" id="ofTh"></div><div><div class="t">Oferta relâmpago</div><div class="nm" id="ofNm"></div></div></div>
   <div class="pv" id="ofPr"></div>
   <div class="a-flex" style="gap:12px"><span style="font-size:12px;font-weight:700;letter-spacing:.1em">TERMINA EM</span><span class="cd" id="ofCd">00:00:00</span><span class="go">VER PEÇA</span></div>
 </div></div>
@@ -703,7 +718,7 @@ s.old,.pr s,.price s{color:var(--muted);font-family:Archivo,sans-serif;font-size
   </div>
 </footer>
 
-<a class="wa-float" href="#" data-wa="varejo" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+<a class="wa-float" href="#" data-wa="varejo" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg></a>
 
 <div class="lightbox" id="lightbox"><img id="lbImg" alt=""></div>
 
@@ -949,7 +964,7 @@ function normalize(p){
 const DEF_S={colecao:"Golden Collection",
   banners:[{img:"g04",pos:"50% 25%",kicker:"NOVIDADE NA LOJA",t1:"Golden",t2:"COLLECTION",text:"O dourado chegou para marcar presença. Estilo, qualidade e personalidade pra você fechar o ano no melhor estilo.",cta:"GARANTIR A MINHA",link:"#pecas"},
            {img:"g11",pos:"50% 40%",kicker:"CATÁLOGO COMPLETO",t1:"Mil e Um",t2:"CLOTHING",text:"Roupas, calçados, bonés, carteiras, bolsas e perfumes. Monte a sacola e finalize no WhatsApp.",cta:"VER CATÁLOGO",link:"#catalogo"}],
-  oferta:{id:"c6",price:89.9,until:new Date(Date.now()+2*864e5).toISOString(),on:true},
+  oferta:{id:"g3",price:99.9,until:new Date(Date.now()+2*864e5).toISOString(),on:true},
   atacado:{min:12,pass:"163683"}};
 let products=((sb?null:load(LS_P,null))||JSON.parse(JSON.stringify(SEED))).map(normalize);
 let settings=Object.assign(JSON.parse(JSON.stringify(DEF_S)),sb?{}:load(LS_S,{}));
@@ -1048,7 +1063,7 @@ function renderHero(){
 }
 function startHero(){clearInterval(heroTimer);if(settings.banners.length>1)heroTimer=setInterval(()=>{heroIdx=(heroIdx+1)%settings.banners.length;renderHero()},7000)}
 function renderOferta(){const o=ofertaAtiva(),el=$("#oferta");if(!o){el.style.display="none";return}el.style.display="";
-  $("#ofNm").textContent=o.p.name;$("#ofPr").innerHTML=`<s>${brl(o.p.price)}</s> ${brl(o.price)}`;el.dataset.open=o.p.id;tickOferta()}
+  $("#ofNm").textContent=o.p.name;{const m=o.p.models[0];$("#ofTh").className="of-th"+(isPhoto(o.p,0)?"":" il");$("#ofTh").innerHTML=isPhoto(o.p,0)?pic(m.imgs[0]):art(artKind(o.p),m.c)}$("#ofPr").innerHTML=`<s>${brl(o.p.price)}</s> ${brl(o.price)}`;el.dataset.open=o.p.id;tickOferta()}
 function tickOferta(){const o=ofertaAtiva();if(!o)return;const d=new Date(o.until)-new Date();const h=Math.floor(d/36e5),m=Math.floor(d/6e4)%60,s2=Math.floor(d/1e3)%60;$("#ofCd").textContent=`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s2).padStart(2,"0")}`}
 function render(){
   renderHero();renderOferta();
